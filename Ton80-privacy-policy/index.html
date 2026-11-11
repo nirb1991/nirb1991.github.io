@@ -15,19 +15,15 @@
       --border: #e5e7eb;
       --link: #007aff;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       padding: 24px;
       background: var(--background);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.65;
     }
-
     main {
       max-width: 860px;
       margin: 0 auto;
@@ -36,34 +32,10 @@
       border-radius: 14px;
       box-shadow: 0 8px 30px rgba(15, 23, 42, .08);
     }
-
-    h1, h2, h3 {
-      color: var(--heading);
-      line-height: 1.25;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      text-align: center;
-      font-size: 2.25rem;
-      letter-spacing: -.03em;
-    }
-
-    .last-updated {
-      margin: 0 0 32px;
-      text-align: center;
-      color: var(--text-secondary);
-      font-style: italic;
-    }
-
-    h2 {
-      margin-top: 36px;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-      font-size: 1.5rem;
-    }
-
+    h1, h2, h3 { color: var(--heading); line-height: 1.25; }
+    h1 { margin: 0 0 8px; text-align: center; font-size: 2.25rem; letter-spacing: -.03em; }
+    .last-updated { margin: 0 0 32px; text-align: center; color: var(--text-secondary); font-style: italic; }
+    h2 { margin-top: 36px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 1.5rem; }
     h3 { margin-top: 26px; margin-bottom: 10px; font-size: 1.15rem; }
     p { margin: 0 0 16px; }
     ul { margin: 0 0 18px 22px; padding: 0; }
@@ -71,7 +43,6 @@
     a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
     a:hover, a:focus { text-decoration: underline; }
     strong { font-weight: 600; }
-
     @media (max-width: 640px) {
       body { padding: 12px; }
       main { padding: 24px 18px; border-radius: 10px; }
@@ -83,165 +54,199 @@
 <body>
   <main>
     <h1>Privacy Policy for Ton80</h1>
-    <p class="last-updated">Last updated: October 28, 2026</p>
+    <p class="last-updated">Last updated: November 11, 2026</p>
 
     <p>
-      This Privacy Policy describes how Ton80: Darts Scorer &amp; Counter
-      ("Ton80"), provided by Nir Barzilay, handles information when you use the
-      Ton80 iPhone application.
+      This Privacy Policy explains how Ton80: Darts Scorer &amp; Counter
+      ("Ton80" or the "App"), provided by Nir Barzilay ("we", "us" or "our"),
+      handles information when you use the Ton80 iOS application.
     </p>
-
     <p>
       Ton80 is a darts scoring app for X01 and Cricket. It keeps score, suggests
-      checkouts, offers a computer opponent and shows your statistics and match
-      history.
+      checkouts, offers a computer opponent, and shows statistics and match history.
+      The App does not require an account.
     </p>
-
-    <p>
-      Ton80 is designed so that your data stays on your iPhone. The App has no
-      accounts, no advertising, no analytics and no third-party SDKs, and we do
-      not operate a server that receives your data. We do not collect, sell or
-      share personal information.
-    </p>
-
-    <h2>Who We Are</h2>
-    <p>For the purposes of this Privacy Policy:</p>
-    <ul>
-      <li><strong>"App"</strong> means the Ton80 iOS application.</li>
-      <li><strong>"We", "us", or "our"</strong> means Nir Barzilay.</li>
-      <li><strong>"You"</strong> means the person using the App.</li>
-    </ul>
 
     <h2>Information Stored on Your Device</h2>
-
     <h3>Players, Matches and Statistics</h3>
     <p>
-      To keep score and show history and statistics, the App stores the player
-      names you enter, the matches you play (every dart or visit total), and
-      the statistics calculated from them. This data is stored only on your
-      iPhone. We do not receive it and cannot access it.
+      Player names you enter, detailed match records (including darts and scores),
+      and statistics calculated from matches are stored locally on your device so
+      the App can provide its scoring, history, and statistics features. Ton80 does
+      not send these player names, detailed match records, or individual scores to
+      us or to Firebase Analytics. If you include information in a support email,
+      that information is sent only if you choose to send the email.
     </p>
-
-    <h3>App Settings</h3>
+    <h3>Settings and Backups</h3>
     <p>
-      The App stores your preferences locally, such as game settings, language
-      and the score caller.
+      App preferences, such as game settings, language, score caller, and your
+      analytics choice, are stored on your device. If you back up your device using
+      iCloud or a computer, App data may be included in that backup under Apple's
+      backup settings. Ton80 itself does not synchronize match data to a cloud
+      service. Apple's handling of backups is governed by Apple's own terms and
+      privacy practices.
     </p>
-
-    <h3>Device Backups</h3>
-    <p>
-      If you back up your iPhone with iCloud or a computer, the App's local data
-      may be included in that backup as part of Apple's standard device backup.
-      The App itself does not synchronize data to any cloud service. Apple's
-      handling of backups is governed by Apple's terms and privacy practices.
-    </p>
-
     <h3>Score Caller</h3>
     <p>
-      The optional score caller reads scores aloud using Apple's on-device
-      speech synthesis. No audio is recorded, and the App does not use the
-      microphone.
+      The optional score caller uses Apple's on-device speech synthesis. Ton80 does
+      not record audio and does not use the microphone for this feature.
+    </p>
+
+    <h2>Optional Firebase Analytics</h2>
+    <p>
+      Analytics is optional. Ton80 keeps Firebase Analytics collection disabled
+      until you choose to allow analytics in the App. If you decline, analytics
+      collection remains off. You can change your choice at any time using the
+      analytics control in Ton80 Settings. Turning analytics off stops future
+      collection by Ton80; it does not itself erase information already sent to
+      Google.
+    </p>
+    <p>
+      If you opt in, Ton80 sends app usage events to Google Analytics for Firebase,
+      a service provided by Google LLC. These events help us understand which parts
+      of Ton80 are used and improve the App. Events may include onboarding
+      completion, features opened, games and training started or completed, the
+      game or training category, paywall views, purchase-flow outcomes, restore
+      outcomes, and the product identifier associated with a purchase attempt.
+      Ton80 does not include player names, account details, exact match scores, or
+      individual dart records in these custom events.
+    </p>
+    <p>
+      Firebase Analytics assigns an app-instance identifier to an installation so
+      events from that installation can be grouped for measurement. Google may also
+      receive event timestamps and app, operating-system, device, language, session,
+      and network information needed to provide analytics. Google describes its
+      collection and processing in its
+      <a href="https://support.google.com/analytics/answer/11593727" target="_blank" rel="noopener noreferrer">Analytics data collection documentation</a>
+      and
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+      Ton80 does not use this data to identify you by name or account, build an
+      advertising profile, personalize ads, or track you across other companies'
+      apps or websites. Ton80's current Firebase configuration disables IDFV
+      collection and ads personalization and does not include the AdSupport
+      framework for IDFA collection. The App does not request App Tracking
+      Transparency authorization because it does not use analytics for tracking.
+    </p>
+    <p>
+      Google processes analytics data to provide the service to us and may process
+      it in countries other than the country where you live. Analytics data is
+      subject to the retention settings of the Ton80 Google Analytics property and
+      Google's applicable service terms. Aggregated reports may continue to be
+      available after user-level event data expires. The exact retention period is
+      controlled in the Analytics property settings.
+    </p>
+    <p>
+      You may request deletion of analytics data associated with your installation
+      by contacting us. We will use the deletion controls available to us and
+      applicable law. Because Ton80 has no account and analytics uses a
+      pseudonymous app-instance identifier, we may need information that lets us
+      locate the relevant data, and we may be unable to associate a request with
+      analytics records if that information is not available. Turning off analytics
+      does not delete previously collected data.
     </p>
 
     <h2>Subscriptions and Purchases</h2>
     <p>
-      Ton80 Pro is offered as an auto-renewable subscription through the App
-      Store. Purchases, free trials, renewals, cancellations and refunds are
-      processed entirely by Apple. We do not receive your payment details,
-      name or Apple Account information. The App only checks with Apple's
-      StoreKit whether your subscription is active, so it can unlock its
-      features. You can manage or cancel your subscription in your Apple
-      Account settings.
+      Ton80 Pro purchases are processed by Apple through the App Store and StoreKit.
+      We do not receive payment card details or your Apple Account password. Ton80
+      checks subscription entitlement through Apple's StoreKit so it can unlock
+      paid features. If you opt in to analytics, Ton80 may send the product
+      identifier and purchase-flow status (such as started, completed, cancelled,
+      pending, or failed) to Firebase Analytics. This analytics event does not
+      contain your payment credentials. Apple processes the transaction under
+      Apple's terms and privacy practices. You can manage or cancel a subscription
+      in your Apple Account settings.
     </p>
 
     <h2>Support Communications</h2>
     <p>
-      If you contact us by email, you voluntarily provide the information in
-      your message, including your email address and anything else you choose to
-      include. When you use the "Contact support" option in the App, the
-      prepared email contains the App version and iOS version to help us
-      investigate the issue; you can review or remove this before sending. We
-      use this information only to respond to your request and improve the
-      App.
+      If you contact us by email, we receive the address and information you choose
+      to include in your message. The App's support email may be prefilled with the
+      App version and iOS version; you can review and edit it before sending. We use
+      support messages to respond to your request and address the issue. We retain
+      them only as long as reasonably needed for those purposes or as required by
+      law.
     </p>
 
-    <h2>Information We Do Not Collect</h2>
+    <h2>Advertising and Tracking</h2>
     <p>
-      Ton80 does not require an account and does not ask you for your name,
-      email address, phone number, location or payment information. We do not
-      collect usage analytics, and we do not use advertising networks, targeted
-      advertising, cross-app tracking or advertising identifiers. The App
-      contains no advertisements.
+      Ton80 contains no advertisements and does not use analytics data for targeted
+      advertising, advertising measurement, or cross-company tracking. We do not
+      sell personal information. The App does not request the advertising
+      identifier for advertising or tracking purposes. The app-instance identifier
+      used by Firebase Analytics is used to measure activity within Ton80 when you
+      opt in; it is not used by us to follow you across other companies' apps or
+      websites.
     </p>
 
-    <h2>Crash Reports and Diagnostics</h2>
+    <h2>Other Third-Party Services</h2>
     <p>
-      If you choose to share analytics with app developers in your iPhone
-      settings, Apple may provide us with anonymous crash reports and
-      performance data. This sharing is controlled by you and Apple, and it
-      does not identify you personally. You can turn it off in
-      Settings &gt; Privacy &amp; Security &gt; Analytics &amp; Improvements.
-    </p>
-
-    <h2>Third-Party Services</h2>
-    <p>
-      Ton80 relies only on Apple's platform services, such as the App Store and
-      StoreKit for subscriptions. Apple's processing of information is governed
-      by Apple's applicable terms and privacy practices:
+      Apple provides the App Store, StoreKit, device backups, and on-device speech
+      synthesis. Google provides Firebase Analytics when you opt in. These
+      providers process information under their own terms and privacy practices:
     </p>
     <ul>
-      <li>
-        <strong>Apple Privacy Policy:</strong>
-        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">
-          https://www.apple.com/legal/privacy/
-        </a>
-      </li>
+      <li><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a></li>
+      <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+      <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy and Security</a></li>
     </ul>
 
-    <h2>Your Choices</h2>
+    <h2>Your Choices and Privacy Rights</h2>
     <ul>
-      <li>You can rename players or remove them from your player list. A removed player's name stays in the matches they played until you delete those matches.</li>
-      <li>You can delete individual matches from the match history.</li>
-      <li>You can manage or cancel your subscription in your Apple Account settings.</li>
-      <li>You can delete the App to remove all of its data from your iPhone.</li>
+      <li>You can allow or decline optional analytics and change your choice in Ton80 Settings.</li>
+      <li>You can rename players, remove players, and delete individual matches in the App.</li>
+      <li>You can manage or cancel purchases in your Apple Account settings.</li>
+      <li>You can delete Ton80 to remove its locally stored data from your device, subject to any device backups you keep.</li>
     </ul>
-
-    <h2>Data Retention and Deletion</h2>
     <p>
-      The App's data stays on your iPhone until you delete it in the App or
-      delete the App. Because we do not keep a copy of your data, deleting the
-      App (and any device backups that contain it) removes it permanently. We
-      keep support emails only as long as needed to handle your request.
+      Depending on where you live, you may have rights to request access to,
+      correction or deletion of personal information, or to object to or restrict
+      certain processing. To make a privacy request, contact us using the details
+      below. We may need to verify and clarify your request before acting. Your
+      ability to exercise rights over information held by Google may also depend
+      on Google's role and the applicable law.
     </p>
 
-    <h2>Security</h2>
+    <h2>Data Retention and Security</h2>
     <p>
-      The App's local data is protected by the security features of iOS. No
-      method of electronic storage can be guaranteed to be completely secure.
+      Local game data remains on your device until you delete it in the App or
+      remove the App, subject to any backups you retain. Support messages are kept
+      only as long as reasonably needed to handle the request or meet legal
+      obligations. Analytics retention is determined by the Google Analytics
+      property settings and Google's applicable service terms, as described above.
+      We use reasonable measures to protect information under our control, but no
+      method of storage or transmission can be guaranteed to be completely secure.
     </p>
 
     <h2>Children's Privacy</h2>
     <p>
-      Ton80 is a general-audience app and is not directed at children. We do
-      not knowingly collect personal information from children.
+      Ton80 is a general-audience app and is not directed to children under 13 (or
+      the minimum age applicable in your country). We do not knowingly collect
+      personal information from children. If you believe a child has provided
+      personal information to us, contact us so we can review the request.
     </p>
 
-    <h2>Changes to This Privacy Policy</h2>
+    <h2>International Users</h2>
     <p>
-      We may update this Privacy Policy when the App's functionality changes.
-      When we do, we will update the "Last updated" date at the top of this
-      page. The updated policy becomes effective when it is published.
+      If you use the App outside the country where we are based, information
+      processed by Google or Apple may be transferred to and processed in other
+      countries. Those providers describe their safeguards and processing in the
+      privacy materials linked above. Where required by law, we rely on your
+      affirmative choice before enabling optional analytics.
+    </p>
+
+    <h2>Changes to This Policy</h2>
+    <p>
+      We may update this Policy when the App or its data practices change. We will
+      revise the date above when a new version is published. If a change requires
+      renewed consent or additional notice under applicable law, we will provide
+      it as required.
     </p>
 
     <h2>Contact Us</h2>
     <p>
-      If you have questions, requests or concerns about this Privacy Policy or
-      Ton80's privacy practices, please contact us:
-    </p>
-    <p>
-      <strong>Email:</strong>
-      <a href="mailto:nir.b91@gmail.com">nir.b91@gmail.com</a><br>
-      <strong>Developer:</strong> Nir Barzilay
+      For privacy questions or requests, contact Nir Barzilay at
+      <a href="mailto:nir.b91@gmail.com">nir.b91@gmail.com</a>.
     </p>
   </main>
 </body>
