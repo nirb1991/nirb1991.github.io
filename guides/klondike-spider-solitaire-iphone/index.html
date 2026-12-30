@@ -31,7 +31,7 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/site.css?v=2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -46,14 +46,50 @@
         "image": "https://nirb1991.github.io/assets/solitaire-icon.jpg"
       }
     </script>
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://nirb1991.github.io/guides/klondike-spider-solitaire-iphone/"
+    />
+    <link
+      rel="alternate"
+      hreflang="he"
+      href="https://nirb1991.github.io/he/guides/klondike-spider-solitaire-iphone/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://nirb1991.github.io/guides/klondike-spider-solitaire-iphone/"
+    />
   </head>
-  <body>
+  <body data-app="solitaire">
+    <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a class="brand" href="/">Nir Barzilay <span>/ Apps & guides</span></a>
+      <a class="brand" href="/">Nir Barzilay<span> Independent apps</span></a>
       <nav aria-label="Navigation">
-        <a href="/">All guides</a
-        ><a href="/he/guides/poker-night-settlement/" lang="he">עברית</a>
+        <a href="/">Explore the apps</a>
+        <details class="language">
+          <summary aria-label="Choose language">
+            <span aria-hidden="true">◎</span> EN
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="language-menu">
+            <p>Language</p>
+            <a
+              href="/guides/klondike-spider-solitaire-iphone/"
+              lang="en"
+              hreflang="en"
+              aria-current="page"
+              >English <span>✓</span></a
+            ><a
+              href="/he/guides/klondike-spider-solitaire-iphone/"
+              lang="he"
+              hreflang="he"
+              >עברית <span>↗</span></a
+            >
+          </div>
+        </details>
       </nav>
     </header>
     <main id="main" class="wrap">
@@ -83,6 +119,34 @@
         />
       </div>
       <article class="article">
+        <section class="interactive-demo solitaire-demo" data-demo="cards">
+          <div>
+            <p class="eyebrow">Your next move</p>
+            <h2>What goes on a red ten?</h2>
+            <p>In Klondike, build down and alternate colors.</p>
+            <p data-card-status class="demo-status" aria-live="polite">
+              Choose the nine that belongs here.
+            </p>
+          </div>
+          <div class="mini-cards" dir="ltr">
+            <div class="playing-card red">10<span>♥</span></div>
+            <button
+              class="playing-card"
+              type="button"
+              data-card-choice="correct"
+              aria-label="Black nine of spades"
+            >
+              9<span>♠</span></button
+            ><button
+              class="playing-card red"
+              type="button"
+              data-card-choice="wrong"
+              aria-label="Red nine of hearts"
+            >
+              9<span>♥</span>
+            </button>
+          </div>
+        </section>
         <section>
           <h2>Start with Klondike</h2>
           <p>
@@ -200,5 +264,6 @@
         >App privacy</a
       >
     </footer>
+    <script src="/assets/site.js?v=2" defer></script>
   </body>
 </html>

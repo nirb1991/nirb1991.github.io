@@ -16,7 +16,9 @@
     />
     <meta
       property="og:title"
-      content="How to Settle a Home Poker Game — Buy-ins &amp; Transfers | Night Bank"
+      content="
+      How to Settle a Home Poker Game — Buy-ins &amp; Transfers | Night Bank
+    "
     />
     <meta
       property="og:description"
@@ -33,21 +35,22 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/site.css?v=2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "name": "How to Settle a Home Poker Game — Buy-ins & Transfers | Night Bank",
+        "name": "\n      How to Settle a Home Poker Game — Buy-ins &amp; Transfers | Night Bank\n    ",
         "url": "https://nirb1991.github.io/guides/settle-home-poker-game/",
         "inLanguage": "en",
         "author": { "@type": "Person", "name": "Nir Barzilay" },
-        "headline": "How to Settle a Home Poker Game — Buy-ins & Transfers | Night Bank",
+        "headline": "\n      How to Settle a Home Poker Game — Buy-ins &amp; Transfers | Night Bank\n    ",
         "datePublished": "2026-12-30",
         "dateModified": "2026-12-30",
         "image": "https://nirb1991.github.io/assets/night-bank-icon.jpg"
       }
     </script>
+
     <link
       rel="alternate"
       hreflang="en"
@@ -64,13 +67,34 @@
       href="https://nirb1991.github.io/guides/settle-home-poker-game/"
     />
   </head>
-  <body>
+  <body data-app="night-bank">
+    <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a class="brand" href="/">Nir Barzilay <span>/ Apps & guides</span></a>
+      <a class="brand" href="/">Nir Barzilay<span> Independent apps</span></a>
       <nav aria-label="Navigation">
-        <a href="/">All guides</a
-        ><a href="/he/guides/poker-night-settlement/" lang="he">עברית</a>
+        <a href="/">Explore the apps</a>
+        <details class="language">
+          <summary aria-label="Choose language">
+            <span aria-hidden="true">◎</span> EN
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="language-menu">
+            <p>Language</p>
+            <a
+              href="/guides/settle-home-poker-game/"
+              lang="en"
+              hreflang="en"
+              aria-current="page"
+              >English <span>✓</span></a
+            ><a
+              href="/he/guides/poker-night-settlement/"
+              lang="he"
+              hreflang="he"
+              >עברית <span>↗</span></a
+            >
+          </div>
+        </details>
       </nav>
     </header>
     <main id="main" class="wrap">
@@ -100,6 +124,33 @@
         />
       </div>
       <article class="article">
+        <section class="interactive-demo bank-demo" data-demo="bank">
+          <p class="eyebrow">Work it out together</p>
+          <h2>Move the chips.<br />See the settlement.</h2>
+          <p>
+            Three players buy in for $100 each. Ben finishes with $90. Adjust
+            Alice’s stack to see who pays whom.
+          </p>
+          <label for="alice-stack"
+            >Alice’s final chip value
+            <strong data-bank-value>$160</strong></label
+          ><input
+            id="alice-stack"
+            data-bank-slider
+            type="range"
+            min="110"
+            max="210"
+            step="5"
+            value="160"
+          />
+          <div class="settlement-result" aria-live="polite">
+            <span data-bank-ben>Ben → Alice <b>$10</b></span
+            ><span data-bank-casey>Casey → Alice <b>$50</b></span>
+          </div>
+          <p class="note">
+            Illustrative example. This page does not move money.
+          </p>
+        </section>
         <section>
           <h2>Add up every buy-in and rebuy</h2>
           <p>
@@ -250,5 +301,6 @@
         >App privacy</a
       >
     </footer>
+    <script src="/assets/site.js?v=2" defer></script>
   </body>
 </html>

@@ -29,97 +29,163 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/site.css?v=2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Nir Barzilay — App Guides for Darts, Solitaire & Poker",
+        "name": "Nir Barzilay — App Guides for Darts, Solitaire &amp; Poker",
         "url": "https://nirb1991.github.io/",
         "inLanguage": "en",
         "author": { "@type": "Person", "name": "Nir Barzilay" }
       }
     </script>
+    <link rel="alternate" hreflang="en" href="https://nirb1991.github.io/" />
+    <link rel="alternate" hreflang="he" href="https://nirb1991.github.io/he/" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://nirb1991.github.io/"
+    />
   </head>
-  <body>
+  <body data-app="home">
+    <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a class="brand" href="/">Nir Barzilay <span>/ Apps & guides</span></a>
+      <a class="brand" href="/">Nir Barzilay<span> Independent apps</span></a>
       <nav aria-label="Navigation">
-        <a href="/">All guides</a
-        ><a href="/he/guides/poker-night-settlement/" lang="he">עברית</a>
+        <a href="/">Explore the apps</a>
+        <details class="language">
+          <summary aria-label="Choose language">
+            <span aria-hidden="true">◎</span> EN
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="language-menu">
+            <p>Language</p>
+            <a href="/" lang="en" hreflang="en" aria-current="page"
+              >English <span>✓</span></a
+            ><a href="/he/" lang="he" hreflang="he">עברית <span>↗</span></a>
+          </div>
+        </details>
       </nav>
     </header>
     <main id="main" class="wrap">
-      <div class="hero">
-        <p class="eyebrow">Independent apps · Practical guides</p>
-        <h1>A little help for<br />your next game.</h1>
-        <p class="lead">
-          Keep score, find your next card game, or settle the table. Explore
-          three guides from the developer of Ton80, Solitaire and Night Bank.
-        </p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="cover">
-            <img
-              src="/assets/ton80-1.jpg"
-              alt="ton80 App Store screenshot"
-              width="221"
-              height="480"
-            />
+      <section class="home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Made by Nir Barzilay</p>
+          <h1>Small apps.<br /><em>Great play.</em></h1>
+          <p class="lead">
+            From your first 501 to your last card. Find a little more play in
+            the everyday.
+          </p>
+          <a class="button" href="#apps"
+            >Find your next game <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <div class="play-scene" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="scene-card card-red">
+            <span>A ♥</span><b>♥</b><span>A ♥</span>
           </div>
-          <div class="body">
-            <p class="eyebrow">DARTS</p>
-            <h2>How to score 501</h2>
-            <p>
-              Subtract each visit, handle a bust and plan a double finish. A
-              worked example you can follow at the board.
-            </p>
-            <a href="/guides/how-to-score-501-darts/">Read the darts guide ↗</a>
+          <div class="scene-card card-black">
+            <span>K ♠</span><b>♠</b><span>K ♠</span>
           </div>
-        </article>
-        <article class="card">
-          <div class="cover">
-            <img
-              src="/assets/solitaire-1.jpg"
-              alt="solitaire App Store screenshot"
-              width="221"
-              height="480"
-            />
+          <div class="score-token">
+            <small>TON80</small><strong>501</strong><span>GAME ON ↗</span>
           </div>
-          <div class="body">
-            <p class="eyebrow">CARD GAMES</p>
-            <h2>Klondike or Spider?</h2>
-            <p>
-              Choose a Solitaire mode for your next break, with a few practical
-              tips to get started.
-            </p>
-            <a href="/guides/klondike-spider-solitaire-iphone/"
-              >Read the Solitaire guide ↗</a
-            >
-          </div>
-        </article>
-        <article class="card">
-          <div class="cover">
-            <img
-              src="/assets/night-bank-2.jpg"
-              alt="night-bank App Store screenshot"
-              width="221"
-              height="480"
-            />
-          </div>
-          <div class="body">
-            <p class="eyebrow">HOME POKER</p>
-            <h2>Who pays whom?</h2>
-            <p>
-              Check buy-ins, count the chips and settle the table with a simple
-              worked example.
-            </p>
-            <a href="/guides/settle-home-poker-game/">Read the settlement guide ↗</a>
-          </div>
-        </article>
-      </div>
+          <div class="chip-token">NB<span>HOME GAME</span></div>
+          <div class="scene-caption">A good move starts here.</div>
+        </div>
+      </section>
+      <section class="app-section" id="apps">
+        <div class="section-heading">
+          <h2>Pick your kind of play.</h2>
+          <p>Real apps. A few helpful pointers.</p>
+        </div>
+        <div class="showcase-grid">
+          <article class="app-showcase ton80">
+            <div class="showcase-copy">
+              <img
+                class="app-icon"
+                src="/assets/ton80-icon.jpg"
+                width="52"
+                height="52"
+                alt="ton80"
+              />
+              <p class="eyebrow">DARTS</p>
+              <h3>Keep your eye<br />on the double.</h3>
+              <p>Score a 501, learn a checkout, or take on the bot.</p>
+              <a class="text-link" href="/guides/how-to-score-501-darts/"
+                >How to score 501 <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <div class="showcase-image">
+              <img
+                src="/assets/ton80-1.jpg"
+                alt="ton80 App Store screenshot"
+                width="221"
+                height="480"
+                loading="lazy"
+              />
+            </div>
+          </article>
+          <article class="app-showcase solitaire">
+            <div class="showcase-copy">
+              <img
+                class="app-icon"
+                src="/assets/solitaire-icon.jpg"
+                width="52"
+                height="52"
+                alt="solitaire"
+              />
+              <p class="eyebrow">SOLITAIRE</p>
+              <h3>One more<br />clever move.</h3>
+              <p>Klondike or Spider. Find a quieter kind of challenge.</p>
+              <a
+                class="text-link"
+                href="/guides/klondike-spider-solitaire-iphone/"
+                >Choose your Solitaire <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <div class="showcase-image">
+              <img
+                src="/assets/solitaire-1.jpg"
+                alt="solitaire App Store screenshot"
+                width="221"
+                height="480"
+                loading="lazy"
+              />
+            </div>
+          </article>
+          <article class="app-showcase night-bank">
+            <div class="showcase-copy">
+              <img
+                class="app-icon"
+                src="/assets/night-bank-icon.jpg"
+                width="52"
+                height="52"
+                alt="night-bank"
+              />
+              <p class="eyebrow">HOME POKER</p>
+              <h3>Good friends.<br />Clear numbers.</h3>
+              <p>Buy-ins, rebuys and a settlement everyone can follow.</p>
+              <a class="text-link" href="/guides/settle-home-poker-game/"
+                >How to settle the table <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <div class="showcase-image">
+              <img
+                src="/assets/night-bank-2.jpg"
+                alt="night-bank App Store screenshot"
+                width="221"
+                height="480"
+                loading="lazy"
+              />
+            </div>
+          </article>
+        </div>
+      </section>
     </main>
     <footer>
       <p>
@@ -130,5 +196,6 @@
         >Apps on the App Store</a
       >
     </footer>
+    <script src="/assets/site.js?v=2" defer></script>
   </body>
 </html>

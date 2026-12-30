@@ -31,7 +31,7 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/site.css?v=2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -46,6 +46,7 @@
         "image": "https://nirb1991.github.io/assets/night-bank-icon.jpg"
       }
     </script>
+
     <link
       rel="alternate"
       hreflang="en"
@@ -62,13 +63,33 @@
       href="https://nirb1991.github.io/guides/settle-home-poker-game/"
     />
   </head>
-  <body>
+  <body data-app="night-bank">
+    <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">לתוכן הראשי</a>
     <header>
-      <a class="brand" href="/">Nir Barzilay <span>/ Apps & guides</span></a>
+      <a class="brand" href="/he/"
+        >Nir Barzilay<span> אפליקציות עצמאיות</span></a
+      >
       <nav aria-label="ניווט">
-        <a href="/">כל המדריכים</a
-        ><a href="/he/guides/poker-night-settlement/" lang="he">עברית</a>
+        <a href="/he/">כל המדריכים</a>
+        <details class="language">
+          <summary aria-label="בחירת שפה">
+            <span aria-hidden="true">◎</span> HE
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="language-menu">
+            <p>שפה</p>
+            <a href="/guides/settle-home-poker-game/" lang="en" hreflang="en"
+              >English <span>↗</span></a
+            ><a
+              href="/he/guides/poker-night-settlement/"
+              lang="he"
+              hreflang="he"
+              aria-current="page"
+              >עברית <span>✓</span></a
+            >
+          </div>
+        </details>
       </nav>
     </header>
     <main id="main" class="wrap">
@@ -97,6 +118,30 @@
         />
       </div>
       <article class="article">
+        <section class="interactive-demo bank-demo" data-demo="bank">
+          <p class="eyebrow">מחשבון לדוגמה</p>
+          <h2>מזיזים את היתרה. בודקים את ההעברות.</h2>
+          <p>
+            שלושה שחקנים הכניסו $100 כל אחד. ליוסי נותרו $90. הדוגמה מחושבת
+            מקומית בעמוד.
+          </p>
+          <label for="alice-stack"
+            >שווי הצ׳יפים של דני <strong data-bank-value>$160</strong></label
+          ><input
+            id="alice-stack"
+            data-bank-slider
+            type="range"
+            min="110"
+            max="210"
+            step="5"
+            value="160"
+          />
+          <div class="settlement-result" aria-live="polite">
+            <span data-bank-ben>יוסי משלם לדני <b>$10</b></span
+            ><span data-bank-casey>נועה משלמת לדני <b>$50</b></span>
+          </div>
+          <p class="note">דוגמה להמחשה. אין העברת כספים בעמוד.</p>
+        </section>
         <section>
           <h2>מתחילים מסך הכניסות</h2>
           <p>
@@ -228,5 +273,6 @@
         >פרטיות האפליקציה</a
       >
     </footer>
+    <script src="/assets/site.js?v=2" defer></script>
   </body>
 </html>

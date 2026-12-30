@@ -31,29 +31,65 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/site.css?v=2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "name": "How to Score 501 Darts — Worked Examples & Ton80",
+        "name": "How to Score 501 Darts — Worked Examples &amp; Ton80",
         "url": "https://nirb1991.github.io/guides/how-to-score-501-darts/",
         "inLanguage": "en",
         "author": { "@type": "Person", "name": "Nir Barzilay" },
-        "headline": "How to Score 501 Darts — Worked Examples & Ton80",
+        "headline": "How to Score 501 Darts — Worked Examples &amp; Ton80",
         "datePublished": "2026-12-30",
         "dateModified": "2026-12-30",
         "image": "https://nirb1991.github.io/assets/ton80-icon.jpg"
       }
     </script>
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://nirb1991.github.io/guides/how-to-score-501-darts/"
+    />
+    <link
+      rel="alternate"
+      hreflang="he"
+      href="https://nirb1991.github.io/he/guides/how-to-score-501-darts/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://nirb1991.github.io/guides/how-to-score-501-darts/"
+    />
   </head>
-  <body>
+  <body data-app="ton80">
+    <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a class="brand" href="/">Nir Barzilay <span>/ Apps & guides</span></a>
+      <a class="brand" href="/">Nir Barzilay<span> Independent apps</span></a>
       <nav aria-label="Navigation">
-        <a href="/">All guides</a
-        ><a href="/he/guides/poker-night-settlement/" lang="he">עברית</a>
+        <a href="/">Explore the apps</a>
+        <details class="language">
+          <summary aria-label="Choose language">
+            <span aria-hidden="true">◎</span> EN
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="language-menu">
+            <p>Language</p>
+            <a
+              href="/guides/how-to-score-501-darts/"
+              lang="en"
+              hreflang="en"
+              aria-current="page"
+              >English <span>✓</span></a
+            ><a
+              href="/he/guides/how-to-score-501-darts/"
+              lang="he"
+              hreflang="he"
+              >עברית <span>↗</span></a
+            >
+          </div>
+        </details>
       </nav>
     </header>
     <main id="main" class="wrap">
@@ -82,6 +118,22 @@
         />
       </div>
       <article class="article">
+        <section class="interactive-demo darts-demo" data-demo="darts">
+          <p class="eyebrow">Try a scoring example</p>
+          <h2>Three darts. A fresh score.</h2>
+          <div class="score-display" dir="ltr">
+            <span data-darts-score>501</span
+            ><span class="score-label">REMAINING</span>
+          </div>
+          <p class="demo-status" data-darts-status aria-live="polite">
+            Start at 501. Your first visit scores 85.
+          </p>
+          <div class="demo-actions">
+            <button type="button" data-darts-next>
+              Score 85 <span aria-hidden="true">↗</span></button
+            ><button class="ghost" type="button" data-darts-reset>Reset</button>
+          </div>
+        </section>
         <section>
           <h2>The score after three darts</h2>
           <p>
@@ -199,5 +251,6 @@
       </p>
       <a href="https://nirb1991.github.io/Ton80-privacy-policy/">App privacy</a>
     </footer>
+    <script src="/assets/site.js?v=2" defer></script>
   </body>
 </html>
