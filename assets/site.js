@@ -59,40 +59,6 @@ window.addEventListener(
 );
 updateProgress();
 
-const darts = document.querySelector('[data-demo="darts"]');
-if (darts) {
-  const visits = [85, 60, 45];
-  let step = 0;
-  let remaining = 501;
-  const score = darts.querySelector("[data-darts-score]");
-  const status = darts.querySelector("[data-darts-status]");
-  const next = darts.querySelector("[data-darts-next]");
-  next.addEventListener("click", () => {
-    const before = remaining;
-    const visit = visits[step];
-    remaining -= visit;
-    step += 1;
-    score.textContent = remaining;
-    status.textContent = `${before} − ${visit} = ${remaining}. ${hebrew ? "היתרה לתור הבא." : "Ready for your next visit."}`;
-    next.disabled = step === visits.length;
-    next.textContent = next.disabled
-      ? hebrew
-        ? "הדוגמה הושלמה"
-        : "Example complete"
-      : `${hebrew ? "מזינים" : "Score"} ${visits[step]} ↗`;
-  });
-  darts.querySelector("[data-darts-reset]").addEventListener("click", () => {
-    step = 0;
-    remaining = 501;
-    score.textContent = remaining;
-    status.textContent = hebrew
-      ? "מתחילים מ־501. התור הראשון שווה 85."
-      : "Start at 501. Your first visit scores 85.";
-    next.disabled = false;
-    next.textContent = hebrew ? "מזינים 85 ↗" : "Score 85 ↗";
-  });
-}
-
 const cards = document.querySelector('[data-demo="cards"]');
 if (cards) {
   cards.querySelectorAll("[data-card-choice]").forEach((button) => {
@@ -112,17 +78,5 @@ if (cards) {
           ? "נסו את התשע השחור. בקלונדייק מחליפים צבע."
           : "Try the black nine. Klondike alternates red and black.";
     });
-  });
-}
-
-const bank = document.querySelector('[data-demo="bank"]');
-if (bank) {
-  const slider = bank.querySelector("[data-bank-slider]");
-  slider.addEventListener("input", () => {
-    const alice = Number(slider.value);
-    const caseyPays = alice - 110;
-    bank.querySelector("[data-bank-value]").textContent = `$${alice}`;
-    bank.querySelector("[data-bank-casey] b").textContent = `$${caseyPays}`;
-    slider.setAttribute("aria-valuetext", `$${alice}`);
   });
 }

@@ -3,12 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      How to Settle a Home Poker Game — Buy-ins &amp; Transfers | Night Bank
-    </title>
+    <title>Poker Settlement Calculator — Who Pays Whom? | Night Bank</title>
     <meta
       name="description"
-      content="Calculate home poker buy-ins, rebuys and final chip values. A three-player example shows who pays whom, with a guide to recording the game in Night Bank."
+      content="Free poker settlement calculator for 2–20 players. Enter total buy-ins and cash-outs, check the balance, and copy who pays whom. No signup."
     />
     <link
       rel="canonical"
@@ -16,13 +14,11 @@
     />
     <meta
       property="og:title"
-      content="
-      How to Settle a Home Poker Game — Buy-ins &amp; Transfers | Night Bank
-    "
+      content="Poker Settlement Calculator — Who Pays Whom? | Night Bank"
     />
     <meta
       property="og:description"
-      content="Calculate home poker buy-ins, rebuys and final chip values. A three-player example shows who pays whom, with a guide to recording the game in Night Bank."
+      content="Free poker settlement calculator for 2–20 players. Enter total buy-ins and cash-outs, check the balance, and copy who pays whom. No signup."
     />
     <meta
       property="og:url"
@@ -35,16 +31,16 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css?v=2" />
+    <link rel="stylesheet" href="/assets/site.css?v=3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "name": "\n      How to Settle a Home Poker Game — Buy-ins &amp; Transfers | Night Bank\n    ",
+        "name": "Poker Settlement Calculator — Who Pays Whom? | Night Bank",
         "url": "https://nirb1991.github.io/guides/settle-home-poker-game/",
         "inLanguage": "en",
         "author": { "@type": "Person", "name": "Nir Barzilay" },
-        "headline": "\n      How to Settle a Home Poker Game — Buy-ins &amp; Transfers | Night Bank\n    ",
+        "headline": "Poker Settlement Calculator — Who Pays Whom? | Night Bank",
         "datePublished": "2026-12-30",
         "dateModified": "2026-12-30",
         "image": "https://nirb1991.github.io/assets/night-bank-icon.jpg"
@@ -67,7 +63,7 @@
       href="https://nirb1991.github.io/guides/settle-home-poker-game/"
     />
   </head>
-  <body data-app="night-bank">
+  <body data-page="tool" data-app="night-bank">
     <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header>
@@ -108,11 +104,11 @@
             alt="night-bank app icon"
           />
           <p class="eyebrow">Night Bank · Home game guide</p>
-          <h1>How to settle a<br />home poker game</h1>
+          <h1>Poker settlement<br />calculator.</h1>
           <p class="lead">
-            Track every buy-in, count each player’s final chips, and work out
-            who pays whom. Here is a three-player example you can check at the
-            table.
+            Free poker settlement calculator for 2–20 players. Enter total
+            buy-ins and cash-outs, check the balance, and copy who pays whom. No
+            signup.
           </p>
         </div>
         <img
@@ -124,33 +120,72 @@
         />
       </div>
       <article class="article">
-        <section class="interactive-demo bank-demo" data-demo="bank">
-          <p class="eyebrow">Work it out together</p>
-          <h2>Move the chips.<br />See the settlement.</h2>
+        <section class="interactive-demo bank-demo">
+          <p class="eyebrow">Free home-game tool</p>
+          <h2>Who pays whom?</h2>
           <p>
-            Three players buy in for $100 each. Ben finishes with $90. Adjust
-            Alice’s stack to see who pays whom.
+            An example is loaded. Replace it with your players and amounts.
+            Include every rebuy in total buy-ins. Enter money values, not a raw
+            chip count.
           </p>
-          <label for="alice-stack"
-            >Alice’s final chip value
-            <strong data-bank-value>$160</strong></label
-          ><input
-            id="alice-stack"
-            data-bank-slider
-            type="range"
-            min="110"
-            max="210"
-            step="5"
-            value="160"
-          />
-          <div class="settlement-result" aria-live="polite">
-            <span data-bank-ben>Ben → Alice <b>$10</b></span
-            ><span data-bank-casey>Casey → Alice <b>$50</b></span>
-          </div>
+          <form data-settlement-calculator>
+            <label class="currency-label"
+              >Currency<select data-currency>
+                <option value="USD">USD ($)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="ILS">ILS (₪)</option>
+              </select></label
+            >
+            <div data-players class="player-inputs"></div>
+            <div class="calculator-actions">
+              <button type="button" data-add-player>Add player</button
+              ><button class="secondary" type="button" data-clear-amounts>
+                Clear fields</button
+              ><button type="submit">Calculate settlement</button>
+            </div>
+            <p
+              data-settlement-message
+              role="status"
+              class="calculator-message"
+            ></p>
+            <ul data-settlement-output class="payment-list"></ul>
+            <button type="button" data-copy-settlement hidden>
+              Copy result
+            </button>
+          </form>
           <p class="note">
-            Illustrative example. This page does not move money.
+            Your entries stay in this tab and reset on refresh. This tool
+            calculates transfers, does not send payments, and does not convert
+            currencies.
           </p>
+          <noscript
+            ><p>
+              Enable JavaScript to calculate. The worked example below is
+              available without it.
+            </p></noscript
+          >
         </section>
+        <aside class="product-bridge">
+          <img
+            src="/assets/night-bank-icon.jpg"
+            width="46"
+            height="46"
+            alt="Night Bank"
+          />
+          <div>
+            <h2>Keep the next game in Night Bank.</h2>
+            <p>
+              Log buy-ins and rebuys while you play, then share the settlement.
+              Unlimited cash games are included free.
+            </p>
+            <a
+              class="button"
+              href="https://apps.apple.com/us/app/id6761344105?pt=127775645&amp;ct=google-nightbank-calculator&amp;mt=8"
+              >Get Night Bank for iPhone & iPad ↗</a
+            >
+          </div>
+        </aside>
         <section>
           <h2>Add up every buy-in and rebuy</h2>
           <p>
@@ -274,7 +309,7 @@
           </p>
           <a
             class="button"
-            href="https://apps.apple.com/us/app/id6761344105?pt=127775645&amp;ct=google-night-bank-guide&amp;mt=8"
+            href="https://apps.apple.com/us/app/id6761344105?pt=127775645&amp;ct=google-nightbank-calculator&amp;mt=8"
             >View on the App Store</a
           >
         </aside>
@@ -283,11 +318,38 @@
             >למדריך בעברית</a
           >
         </p>
+        <section>
+          <h2>Poker settlement questions</h2>
+          <h3>What if the totals do not match?</h3>
+          <p>
+            The calculator stops and shows the difference. Check for a missing
+            rebuy, an earlier cash-out or an incorrect chip value before paying
+            anyone.
+          </p>
+          <h3>Are these the fewest possible payments?</h3>
+          <p>
+            The tool matches the largest remaining amounts owed and due,
+            producing a short list that settles the balances exactly. A
+            different valid list can use fewer payments.
+          </p>
+          <h3>Can I use tournament chips?</h3>
+          <p>
+            This tool settles cash-game balances. Tournament prizes follow the
+            event’s payout structure, so a tournament chip count is not a
+            cash-out amount.
+          </p>
+          <h3>Will it save my game?</h3>
+          <p>
+            The web calculator resets on refresh. Night Bank is the companion
+            app for recording buy-ins during a game and keeping history on your
+            device.
+          </p>
+        </section>
         <nav class="related" aria-label="More guides">
           <a href="/guides/how-to-score-501-darts/"
-            >How to score a 501 darts match ↗</a
+            >Darts checkout calculator ↗</a
           ><a href="/guides/klondike-spider-solitaire-iphone/"
-            >Klondike or Spider? Choose your next Solitaire game ↗</a
+            >Ad-free Solitaire for iPhone ↗</a
           >
         </nav>
       </article>
@@ -301,6 +363,7 @@
         >App privacy</a
       >
     </footer>
-    <script src="/assets/site.js?v=2" defer></script>
+    <script src="/assets/site.js?v=3" defer></script>
+    <script type="module" src="/assets/calculators.mjs?v=3"></script>
   </body>
 </html>

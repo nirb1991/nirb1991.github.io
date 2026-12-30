@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>התחשבנות בסוף ערב פוקר — מי מעביר למי? | Night Bank</title>
+    <title>מחשבון התחשבנות לפוקר ביתי | Night Bank</title>
     <meta
       name="description"
-      content="איך מחשבים כניסות, קניות חוזרות ויתרות צ׳יפים בסוף ערב פוקר ביתי? דוגמה עם שלושה שחקנים ומדריך קצר לשימוש ב־Night Bank."
+      content="מזינים כניסות ופדיונות, בודקים שהסכומים מאוזנים ומקבלים רשימת העברות. עד 20 שחקנים, ללא הרשמה."
     />
     <link
       rel="canonical"
@@ -14,11 +14,11 @@
     />
     <meta
       property="og:title"
-      content="התחשבנות בסוף ערב פוקר — מי מעביר למי? | Night Bank"
+      content="מחשבון התחשבנות לפוקר ביתי | Night Bank"
     />
     <meta
       property="og:description"
-      content="איך מחשבים כניסות, קניות חוזרות ויתרות צ׳יפים בסוף ערב פוקר ביתי? דוגמה עם שלושה שחקנים ומדריך קצר לשימוש ב־Night Bank."
+      content="מזינים כניסות ופדיונות, בודקים שהסכומים מאוזנים ומקבלים רשימת העברות. עד 20 שחקנים, ללא הרשמה."
     />
     <meta
       property="og:url"
@@ -31,16 +31,16 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css?v=2" />
+    <link rel="stylesheet" href="/assets/site.css?v=3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "name": "התחשבנות בסוף ערב פוקר — מי מעביר למי? | Night Bank",
+        "name": "מחשבון התחשבנות לפוקר ביתי | Night Bank",
         "url": "https://nirb1991.github.io/he/guides/poker-night-settlement/",
         "inLanguage": "he",
         "author": { "@type": "Person", "name": "Nir Barzilay" },
-        "headline": "התחשבנות בסוף ערב פוקר — מי מעביר למי? | Night Bank",
+        "headline": "מחשבון התחשבנות לפוקר ביתי | Night Bank",
         "datePublished": "2026-12-30",
         "dateModified": "2026-12-30",
         "image": "https://nirb1991.github.io/assets/night-bank-icon.jpg"
@@ -63,7 +63,7 @@
       href="https://nirb1991.github.io/guides/settle-home-poker-game/"
     />
   </head>
-  <body data-app="night-bank">
+  <body data-page="tool" data-app="night-bank">
     <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">לתוכן הראשי</a>
     <header>
@@ -103,10 +103,10 @@
             alt="night-bank app icon"
           />
           <p class="eyebrow">Night Bank · מדריך למארח</p>
-          <h1>מי מעביר למי<br />בסוף ערב פוקר?</h1>
+          <h1>מחשבון התחשבנות<br />לפוקר ביתי</h1>
           <p class="lead">
-            רושמים כמה כל שחקן הכניס, משווים לשווי הצ׳יפים שלו בסיום, ומחשבים את
-            ההעברות. כך עושים את זה עם דוגמה פשוטה.
+            מזינים כניסות ופדיונות, בודקים שהסכומים מאוזנים ומקבלים רשימת
+            העברות. עד 20 שחקנים, ללא הרשמה.
           </p>
         </div>
         <img
@@ -118,30 +118,70 @@
         />
       </div>
       <article class="article">
-        <section class="interactive-demo bank-demo" data-demo="bank">
-          <p class="eyebrow">מחשבון לדוגמה</p>
-          <h2>מזיזים את היתרה. בודקים את ההעברות.</h2>
+        <section class="interactive-demo bank-demo">
+          <p class="eyebrow">מחשבון חינמי</p>
+          <h2>מי משלם למי?</h2>
           <p>
-            שלושה שחקנים הכניסו $100 כל אחד. ליוסי נותרו $90. הדוגמה מחושבת
-            מקומית בעמוד.
+            הדוגמה כבר מוזנת. החליפו בשמות ובסכומים שלכם. הכניסות כוללות קניות
+            חוזרות. מזינים סכומי כסף, לא מספר צ׳יפים.
           </p>
-          <label for="alice-stack"
-            >שווי הצ׳יפים של דני <strong data-bank-value>$160</strong></label
-          ><input
-            id="alice-stack"
-            data-bank-slider
-            type="range"
-            min="110"
-            max="210"
-            step="5"
-            value="160"
-          />
-          <div class="settlement-result" aria-live="polite">
-            <span data-bank-ben>יוסי משלם לדני <b>$10</b></span
-            ><span data-bank-casey>נועה משלמת לדני <b>$50</b></span>
-          </div>
-          <p class="note">דוגמה להמחשה. אין העברת כספים בעמוד.</p>
+          <form data-settlement-calculator>
+            <label class="currency-label"
+              >מטבע<select data-currency>
+                <option value="USD">USD ($)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="ILS">ILS (₪)</option>
+              </select></label
+            >
+            <div data-players class="player-inputs"></div>
+            <div class="calculator-actions">
+              <button type="button" data-add-player>הוספת שחקן</button
+              ><button class="secondary" type="button" data-clear-amounts>
+                ניקוי השדות</button
+              ><button type="submit">חישוב העברות</button>
+            </div>
+            <p
+              data-settlement-message
+              role="status"
+              class="calculator-message"
+            ></p>
+            <ul data-settlement-output class="payment-list"></ul>
+            <button type="button" data-copy-settlement hidden>
+              העתקת התוצאה
+            </button>
+          </form>
+          <p class="note">
+            הנתונים נשארים בלשונית הזאת ואינם נשמרים אחרי רענון. הכלי מחשב
+            העברות בלבד. אין המרת מטבע או ביצוע תשלומים.
+          </p>
+          <noscript
+            ><p>
+              כדי לחשב יש להפעיל JavaScript. בהמשך מופיעה דוגמה מלאה שאפשר לקרוא
+              גם בלעדיו.
+            </p></noscript
+          >
         </section>
+        <aside class="product-bridge">
+          <img
+            src="/assets/night-bank-icon.jpg"
+            width="46"
+            height="46"
+            alt="Night Bank"
+          />
+          <div>
+            <h2>שומרים את המשחק הבא ב־Night Bank</h2>
+            <p>
+              רושמים כניסות וקניות חוזרות תוך כדי המשחק ומשתפים התחשבנות. משחקי
+              קאש ללא הגבלה כלולים בחינם.
+            </p>
+            <a
+              class="button"
+              href="https://apps.apple.com/il/app/id6761344105?pt=127775645&amp;ct=google-nightbank-calculator&amp;mt=8"
+              >להורדה ב־App Store ↗</a
+            >
+          </div>
+        </aside>
         <section>
           <h2>מתחילים מסך הכניסות</h2>
           <p>
@@ -273,6 +313,7 @@
         >פרטיות האפליקציה</a
       >
     </footer>
-    <script src="/assets/site.js?v=2" defer></script>
+    <script src="/assets/site.js?v=3" defer></script>
+    <script type="module" src="/assets/calculators.mjs?v=3"></script>
   </body>
 </html>

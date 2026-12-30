@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How to Score 501 Darts — Worked Examples &amp; Ton80</title>
+    <title>Darts Checkout Calculator — 1, 2 or 3 Darts | Ton80</title>
     <meta
       name="description"
-      content="Learn 501 darts scoring with a worked example, double-out finishes and bust rules. See how Ton80 keeps score on iPhone, iPad and Apple Watch."
+      content="Free darts checkout calculator for 1, 2 or 3 darts. Find a double-out route, check a 170 finish, or see why 169 has no finish. Includes 501 scoring examples."
     />
     <link
       rel="canonical"
@@ -14,11 +14,11 @@
     />
     <meta
       property="og:title"
-      content="How to Score 501 Darts — Worked Examples &amp; Ton80"
+      content="Darts Checkout Calculator — 1, 2 or 3 Darts | Ton80"
     />
     <meta
       property="og:description"
-      content="Learn 501 darts scoring with a worked example, double-out finishes and bust rules. See how Ton80 keeps score on iPhone, iPad and Apple Watch."
+      content="Free darts checkout calculator for 1, 2 or 3 darts. Find a double-out route, check a 170 finish, or see why 169 has no finish. Includes 501 scoring examples."
     />
     <meta
       property="og:url"
@@ -31,16 +31,16 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css?v=2" />
+    <link rel="stylesheet" href="/assets/site.css?v=3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "name": "How to Score 501 Darts — Worked Examples &amp; Ton80",
+        "name": "Darts Checkout Calculator — 1, 2 or 3 Darts | Ton80",
         "url": "https://nirb1991.github.io/guides/how-to-score-501-darts/",
         "inLanguage": "en",
         "author": { "@type": "Person", "name": "Nir Barzilay" },
-        "headline": "How to Score 501 Darts — Worked Examples &amp; Ton80",
+        "headline": "Darts Checkout Calculator — 1, 2 or 3 Darts | Ton80",
         "datePublished": "2026-12-30",
         "dateModified": "2026-12-30",
         "image": "https://nirb1991.github.io/assets/ton80-icon.jpg"
@@ -62,7 +62,7 @@
       href="https://nirb1991.github.io/guides/how-to-score-501-darts/"
     />
   </head>
-  <body data-app="ton80">
+  <body data-page="tool" data-app="ton80">
     <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header>
@@ -103,10 +103,11 @@
             alt="ton80 app icon"
           />
           <p class="eyebrow">Ton80 · Darts guide</p>
-          <h1>How to score a 501 darts match</h1>
+          <h1>Darts checkout<br />calculator.</h1>
           <p class="lead">
-            Start at 501. Subtract the score of each visit. Reach exactly zero
-            with a double to win a standard double-out leg.
+            Free darts checkout calculator for 1, 2 or 3 darts. Find a
+            double-out route, check a 170 finish, or see why 169 has no finish.
+            Includes 501 scoring examples.
           </p>
         </div>
         <img
@@ -118,22 +119,83 @@
         />
       </div>
       <article class="article">
-        <section class="interactive-demo darts-demo" data-demo="darts">
-          <p class="eyebrow">Try a scoring example</p>
-          <h2>Three darts. A fresh score.</h2>
-          <div class="score-display" dir="ltr">
-            <span data-darts-score>501</span
-            ><span class="score-label">REMAINING</span>
-          </div>
-          <p class="demo-status" data-darts-status aria-live="polite">
-            Start at 501. Your first visit scores 85.
+        <section class="interactive-demo darts-demo">
+          <p class="eyebrow">Free double-out calculator</p>
+          <h2>What do you need to finish?</h2>
+          <form data-checkout-calculator>
+            <div class="checkout-inputs">
+              <label for="checkout-score"
+                >Score remaining<input
+                  id="checkout-score"
+                  data-checkout-score
+                  type="number"
+                  min="2"
+                  max="501"
+                  step="1"
+                  value="61"
+                  required /></label
+              ><label for="checkout-darts"
+                >Darts left this visit<select
+                  id="checkout-darts"
+                  data-checkout-darts
+                >
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select></label
+              ><button type="submit">Find checkout ↗</button>
+            </div>
+            <div class="score-presets">
+              <span>Try a score</span
+              ><button type="button" data-try-score="40">40</button
+              ><button type="button" data-try-score="61">61</button
+              ><button type="button" data-try-score="100">100</button
+              ><button type="button" data-try-score="170">170</button
+              ><button type="button" data-try-score="169">169</button>
+            </div>
+            <div class="checkout-answer" aria-live="polite">
+              <strong data-checkout-result dir="ltr">T7 → D20</strong>
+              <p data-checkout-detail>
+                21 + 40 = 61. One possible two-dart finish.
+              </p>
+            </div>
+          </form>
+          <p class="note">
+            S = single, D = double, T = treble, Bull = inner bull (50). Routes
+            are possible finishes, not a prediction of your accuracy.
           </p>
-          <div class="demo-actions">
-            <button type="button" data-darts-next>
-              Score 85 <span aria-hidden="true">↗</span></button
-            ><button class="ghost" type="button" data-darts-reset>Reset</button>
-          </div>
+          <noscript
+            ><p>
+              Enable JavaScript for the calculator. The scoring guide below
+              works without it.
+            </p></noscript
+          >
         </section>
+        <aside class="product-bridge">
+          <img
+            src="/assets/ton80-icon.jpg"
+            width="46"
+            height="46"
+            alt="Ton80"
+          />
+          <div>
+            <h2>Keep score while you throw.</h2>
+            <p>
+              Free local X01 and Cricket for up to two players on iPhone and
+              iPad. Ton80 also supports scoring on Apple Watch.
+            </p>
+            <a
+              class="button"
+              href="https://apps.apple.com/us/app/id6827722426?pt=127775645&amp;ct=google-ton80-checkout&amp;mt=8"
+              >Get Ton80 on the App Store ↗</a
+            >
+            <p>
+              <a href="/guides/darts-scorer-apple-watch/"
+                >See how Apple Watch scoring works →</a
+              >
+            </p>
+          </div>
+        </aside>
         <section>
           <h2>The score after three darts</h2>
           <p>
@@ -226,7 +288,7 @@
           </p>
           <a
             class="button"
-            href="https://apps.apple.com/us/app/id6827722426?pt=127775645&amp;ct=google-ton80-guide&amp;mt=8"
+            href="https://apps.apple.com/us/app/id6827722426?pt=127775645&amp;ct=google-ton80-checkout&amp;mt=8"
             >View on the App Store</a
           >
         </aside>
@@ -235,13 +297,728 @@
           double-out scoring. For formal competition, follow your organizer’s
           rules.
         </p>
+        <section>
+          <h2>Darts checkout questions</h2>
+          <h3>What is the highest three-dart checkout?</h3>
+          <p>
+            170, with T20, T20 and Bull. The bull scores 50 and counts as a
+            double for the final dart.
+          </p>
+          <h3>Why is there no finish for 169?</h3>
+          <p>
+            No combination of three legal darts adds to 169 with the final dart
+            on a double or bull. The other three-dart bogey scores below 170 are
+            168, 166, 165, 163, 162 and 159.
+          </p>
+          <h3>What if I miss the first dart?</h3>
+          <p>
+            Subtract the value you actually hit, enter the new score, and reduce
+            the darts left. The calculator finds a finish for the new situation.
+          </p>
+        </section>
         <nav class="related" aria-label="More guides">
           <a href="/guides/klondike-spider-solitaire-iphone/"
-            >Klondike or Spider? Choose your next Solitaire game ↗</a
+            >Ad-free Solitaire for iPhone ↗</a
           ><a href="/guides/settle-home-poker-game/"
-            >How to settle a home poker game ↗</a
+            >Poker settlement calculator ↗</a
           >
         </nav>
+        <section class="checkout-chart">
+          <details>
+            <summary>Darts checkout chart — every score from 2 to 170</summary>
+            <p>
+              Computed possible routes under double-out rules. The fewest darts
+              does not always mean the easiest route for your throwing style.
+            </p>
+            <button type="button" data-print-chart>Print checkout chart</button>
+            <table>
+              <thead>
+                <tr>
+                  <th>Score</th>
+                  <th>Possible route</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2</td>
+                  <td dir="ltr">D1</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td dir="ltr">S1 → D1</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td dir="ltr">D2</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td dir="ltr">T1 → D1</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td dir="ltr">D3</td>
+                </tr>
+                <tr>
+                  <td>7</td>
+                  <td dir="ltr">T1 → D2</td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td dir="ltr">D4</td>
+                </tr>
+                <tr>
+                  <td>9</td>
+                  <td dir="ltr">T1 → D3</td>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td dir="ltr">D5</td>
+                </tr>
+                <tr>
+                  <td>11</td>
+                  <td dir="ltr">T3 → D1</td>
+                </tr>
+                <tr>
+                  <td>12</td>
+                  <td dir="ltr">D6</td>
+                </tr>
+                <tr>
+                  <td>13</td>
+                  <td dir="ltr">T3 → D2</td>
+                </tr>
+                <tr>
+                  <td>14</td>
+                  <td dir="ltr">D7</td>
+                </tr>
+                <tr>
+                  <td>15</td>
+                  <td dir="ltr">T3 → D3</td>
+                </tr>
+                <tr>
+                  <td>16</td>
+                  <td dir="ltr">D8</td>
+                </tr>
+                <tr>
+                  <td>17</td>
+                  <td dir="ltr">T5 → D1</td>
+                </tr>
+                <tr>
+                  <td>18</td>
+                  <td dir="ltr">D9</td>
+                </tr>
+                <tr>
+                  <td>19</td>
+                  <td dir="ltr">T5 → D2</td>
+                </tr>
+                <tr>
+                  <td>20</td>
+                  <td dir="ltr">D10</td>
+                </tr>
+                <tr>
+                  <td>21</td>
+                  <td dir="ltr">T5 → D3</td>
+                </tr>
+                <tr>
+                  <td>22</td>
+                  <td dir="ltr">D11</td>
+                </tr>
+                <tr>
+                  <td>23</td>
+                  <td dir="ltr">T7 → D1</td>
+                </tr>
+                <tr>
+                  <td>24</td>
+                  <td dir="ltr">D12</td>
+                </tr>
+                <tr>
+                  <td>25</td>
+                  <td dir="ltr">T7 → D2</td>
+                </tr>
+                <tr>
+                  <td>26</td>
+                  <td dir="ltr">D13</td>
+                </tr>
+                <tr>
+                  <td>27</td>
+                  <td dir="ltr">T7 → D3</td>
+                </tr>
+                <tr>
+                  <td>28</td>
+                  <td dir="ltr">D14</td>
+                </tr>
+                <tr>
+                  <td>29</td>
+                  <td dir="ltr">T9 → D1</td>
+                </tr>
+                <tr>
+                  <td>30</td>
+                  <td dir="ltr">D15</td>
+                </tr>
+                <tr>
+                  <td>31</td>
+                  <td dir="ltr">T9 → D2</td>
+                </tr>
+                <tr>
+                  <td>32</td>
+                  <td dir="ltr">D16</td>
+                </tr>
+                <tr>
+                  <td>33</td>
+                  <td dir="ltr">T9 → D3</td>
+                </tr>
+                <tr>
+                  <td>34</td>
+                  <td dir="ltr">D17</td>
+                </tr>
+                <tr>
+                  <td>35</td>
+                  <td dir="ltr">T11 → D1</td>
+                </tr>
+                <tr>
+                  <td>36</td>
+                  <td dir="ltr">D18</td>
+                </tr>
+                <tr>
+                  <td>37</td>
+                  <td dir="ltr">T11 → D2</td>
+                </tr>
+                <tr>
+                  <td>38</td>
+                  <td dir="ltr">D19</td>
+                </tr>
+                <tr>
+                  <td>39</td>
+                  <td dir="ltr">T11 → D3</td>
+                </tr>
+                <tr>
+                  <td>40</td>
+                  <td dir="ltr">D20</td>
+                </tr>
+                <tr>
+                  <td>41</td>
+                  <td dir="ltr">T13 → D1</td>
+                </tr>
+                <tr>
+                  <td>42</td>
+                  <td dir="ltr">T12 → D3</td>
+                </tr>
+                <tr>
+                  <td>43</td>
+                  <td dir="ltr">T13 → D2</td>
+                </tr>
+                <tr>
+                  <td>44</td>
+                  <td dir="ltr">T14 → D1</td>
+                </tr>
+                <tr>
+                  <td>45</td>
+                  <td dir="ltr">T13 → D3</td>
+                </tr>
+                <tr>
+                  <td>46</td>
+                  <td dir="ltr">T14 → D2</td>
+                </tr>
+                <tr>
+                  <td>47</td>
+                  <td dir="ltr">T15 → D1</td>
+                </tr>
+                <tr>
+                  <td>48</td>
+                  <td dir="ltr">T14 → D3</td>
+                </tr>
+                <tr>
+                  <td>49</td>
+                  <td dir="ltr">T15 → D2</td>
+                </tr>
+                <tr>
+                  <td>50</td>
+                  <td dir="ltr">Bull</td>
+                </tr>
+                <tr>
+                  <td>51</td>
+                  <td dir="ltr">T15 → D3</td>
+                </tr>
+                <tr>
+                  <td>52</td>
+                  <td dir="ltr">T16 → D2</td>
+                </tr>
+                <tr>
+                  <td>53</td>
+                  <td dir="ltr">T17 → D1</td>
+                </tr>
+                <tr>
+                  <td>54</td>
+                  <td dir="ltr">T16 → D3</td>
+                </tr>
+                <tr>
+                  <td>55</td>
+                  <td dir="ltr">T17 → D2</td>
+                </tr>
+                <tr>
+                  <td>56</td>
+                  <td dir="ltr">T18 → D1</td>
+                </tr>
+                <tr>
+                  <td>57</td>
+                  <td dir="ltr">T17 → D3</td>
+                </tr>
+                <tr>
+                  <td>58</td>
+                  <td dir="ltr">T18 → D2</td>
+                </tr>
+                <tr>
+                  <td>59</td>
+                  <td dir="ltr">T19 → D1</td>
+                </tr>
+                <tr>
+                  <td>60</td>
+                  <td dir="ltr">T18 → D3</td>
+                </tr>
+                <tr>
+                  <td>61</td>
+                  <td dir="ltr">T19 → D2</td>
+                </tr>
+                <tr>
+                  <td>62</td>
+                  <td dir="ltr">T20 → D1</td>
+                </tr>
+                <tr>
+                  <td>63</td>
+                  <td dir="ltr">T19 → D3</td>
+                </tr>
+                <tr>
+                  <td>64</td>
+                  <td dir="ltr">T20 → D2</td>
+                </tr>
+                <tr>
+                  <td>65</td>
+                  <td dir="ltr">T19 → D4</td>
+                </tr>
+                <tr>
+                  <td>66</td>
+                  <td dir="ltr">T20 → D3</td>
+                </tr>
+                <tr>
+                  <td>67</td>
+                  <td dir="ltr">T19 → D5</td>
+                </tr>
+                <tr>
+                  <td>68</td>
+                  <td dir="ltr">T20 → D4</td>
+                </tr>
+                <tr>
+                  <td>69</td>
+                  <td dir="ltr">T19 → D6</td>
+                </tr>
+                <tr>
+                  <td>70</td>
+                  <td dir="ltr">T20 → D5</td>
+                </tr>
+                <tr>
+                  <td>71</td>
+                  <td dir="ltr">T19 → D7</td>
+                </tr>
+                <tr>
+                  <td>72</td>
+                  <td dir="ltr">T20 → D6</td>
+                </tr>
+                <tr>
+                  <td>73</td>
+                  <td dir="ltr">T19 → D8</td>
+                </tr>
+                <tr>
+                  <td>74</td>
+                  <td dir="ltr">T20 → D7</td>
+                </tr>
+                <tr>
+                  <td>75</td>
+                  <td dir="ltr">T19 → D9</td>
+                </tr>
+                <tr>
+                  <td>76</td>
+                  <td dir="ltr">T20 → D8</td>
+                </tr>
+                <tr>
+                  <td>77</td>
+                  <td dir="ltr">T19 → D10</td>
+                </tr>
+                <tr>
+                  <td>78</td>
+                  <td dir="ltr">T20 → D9</td>
+                </tr>
+                <tr>
+                  <td>79</td>
+                  <td dir="ltr">T19 → D11</td>
+                </tr>
+                <tr>
+                  <td>80</td>
+                  <td dir="ltr">T20 → D10</td>
+                </tr>
+                <tr>
+                  <td>81</td>
+                  <td dir="ltr">T19 → D12</td>
+                </tr>
+                <tr>
+                  <td>82</td>
+                  <td dir="ltr">T20 → D11</td>
+                </tr>
+                <tr>
+                  <td>83</td>
+                  <td dir="ltr">T19 → D13</td>
+                </tr>
+                <tr>
+                  <td>84</td>
+                  <td dir="ltr">T20 → D12</td>
+                </tr>
+                <tr>
+                  <td>85</td>
+                  <td dir="ltr">T19 → D14</td>
+                </tr>
+                <tr>
+                  <td>86</td>
+                  <td dir="ltr">T20 → D13</td>
+                </tr>
+                <tr>
+                  <td>87</td>
+                  <td dir="ltr">T19 → D15</td>
+                </tr>
+                <tr>
+                  <td>88</td>
+                  <td dir="ltr">T20 → D14</td>
+                </tr>
+                <tr>
+                  <td>89</td>
+                  <td dir="ltr">T19 → D16</td>
+                </tr>
+                <tr>
+                  <td>90</td>
+                  <td dir="ltr">T20 → D15</td>
+                </tr>
+                <tr>
+                  <td>91</td>
+                  <td dir="ltr">T19 → D17</td>
+                </tr>
+                <tr>
+                  <td>92</td>
+                  <td dir="ltr">T20 → D16</td>
+                </tr>
+                <tr>
+                  <td>93</td>
+                  <td dir="ltr">T19 → D18</td>
+                </tr>
+                <tr>
+                  <td>94</td>
+                  <td dir="ltr">T20 → D17</td>
+                </tr>
+                <tr>
+                  <td>95</td>
+                  <td dir="ltr">T19 → D19</td>
+                </tr>
+                <tr>
+                  <td>96</td>
+                  <td dir="ltr">T20 → D18</td>
+                </tr>
+                <tr>
+                  <td>97</td>
+                  <td dir="ltr">T19 → D20</td>
+                </tr>
+                <tr>
+                  <td>98</td>
+                  <td dir="ltr">T20 → D19</td>
+                </tr>
+                <tr>
+                  <td>99</td>
+                  <td dir="ltr">T20 → T11 → D3</td>
+                </tr>
+                <tr>
+                  <td>100</td>
+                  <td dir="ltr">T20 → D20</td>
+                </tr>
+                <tr>
+                  <td>101</td>
+                  <td dir="ltr">T17 → Bull</td>
+                </tr>
+                <tr>
+                  <td>102</td>
+                  <td dir="ltr">T20 → T12 → D3</td>
+                </tr>
+                <tr>
+                  <td>103</td>
+                  <td dir="ltr">T20 → T13 → D2</td>
+                </tr>
+                <tr>
+                  <td>104</td>
+                  <td dir="ltr">T18 → Bull</td>
+                </tr>
+                <tr>
+                  <td>105</td>
+                  <td dir="ltr">T20 → T13 → D3</td>
+                </tr>
+                <tr>
+                  <td>106</td>
+                  <td dir="ltr">T20 → T14 → D2</td>
+                </tr>
+                <tr>
+                  <td>107</td>
+                  <td dir="ltr">T19 → Bull</td>
+                </tr>
+                <tr>
+                  <td>108</td>
+                  <td dir="ltr">T20 → T14 → D3</td>
+                </tr>
+                <tr>
+                  <td>109</td>
+                  <td dir="ltr">T20 → T15 → D2</td>
+                </tr>
+                <tr>
+                  <td>110</td>
+                  <td dir="ltr">T20 → Bull</td>
+                </tr>
+                <tr>
+                  <td>111</td>
+                  <td dir="ltr">T20 → T15 → D3</td>
+                </tr>
+                <tr>
+                  <td>112</td>
+                  <td dir="ltr">T20 → T16 → D2</td>
+                </tr>
+                <tr>
+                  <td>113</td>
+                  <td dir="ltr">T20 → T17 → D1</td>
+                </tr>
+                <tr>
+                  <td>114</td>
+                  <td dir="ltr">T20 → T16 → D3</td>
+                </tr>
+                <tr>
+                  <td>115</td>
+                  <td dir="ltr">T20 → T17 → D2</td>
+                </tr>
+                <tr>
+                  <td>116</td>
+                  <td dir="ltr">T20 → T18 → D1</td>
+                </tr>
+                <tr>
+                  <td>117</td>
+                  <td dir="ltr">T20 → T17 → D3</td>
+                </tr>
+                <tr>
+                  <td>118</td>
+                  <td dir="ltr">T20 → T18 → D2</td>
+                </tr>
+                <tr>
+                  <td>119</td>
+                  <td dir="ltr">T20 → T19 → D1</td>
+                </tr>
+                <tr>
+                  <td>120</td>
+                  <td dir="ltr">T20 → T18 → D3</td>
+                </tr>
+                <tr>
+                  <td>121</td>
+                  <td dir="ltr">T20 → T19 → D2</td>
+                </tr>
+                <tr>
+                  <td>122</td>
+                  <td dir="ltr">T20 → T20 → D1</td>
+                </tr>
+                <tr>
+                  <td>123</td>
+                  <td dir="ltr">T20 → T19 → D3</td>
+                </tr>
+                <tr>
+                  <td>124</td>
+                  <td dir="ltr">T20 → T20 → D2</td>
+                </tr>
+                <tr>
+                  <td>125</td>
+                  <td dir="ltr">T20 → T19 → D4</td>
+                </tr>
+                <tr>
+                  <td>126</td>
+                  <td dir="ltr">T20 → T20 → D3</td>
+                </tr>
+                <tr>
+                  <td>127</td>
+                  <td dir="ltr">T20 → T19 → D5</td>
+                </tr>
+                <tr>
+                  <td>128</td>
+                  <td dir="ltr">T20 → T20 → D4</td>
+                </tr>
+                <tr>
+                  <td>129</td>
+                  <td dir="ltr">T20 → T19 → D6</td>
+                </tr>
+                <tr>
+                  <td>130</td>
+                  <td dir="ltr">T20 → T20 → D5</td>
+                </tr>
+                <tr>
+                  <td>131</td>
+                  <td dir="ltr">T20 → T19 → D7</td>
+                </tr>
+                <tr>
+                  <td>132</td>
+                  <td dir="ltr">T20 → T20 → D6</td>
+                </tr>
+                <tr>
+                  <td>133</td>
+                  <td dir="ltr">T20 → T19 → D8</td>
+                </tr>
+                <tr>
+                  <td>134</td>
+                  <td dir="ltr">T20 → T20 → D7</td>
+                </tr>
+                <tr>
+                  <td>135</td>
+                  <td dir="ltr">T20 → T19 → D9</td>
+                </tr>
+                <tr>
+                  <td>136</td>
+                  <td dir="ltr">T20 → T20 → D8</td>
+                </tr>
+                <tr>
+                  <td>137</td>
+                  <td dir="ltr">T20 → T19 → D10</td>
+                </tr>
+                <tr>
+                  <td>138</td>
+                  <td dir="ltr">T20 → T20 → D9</td>
+                </tr>
+                <tr>
+                  <td>139</td>
+                  <td dir="ltr">T20 → T19 → D11</td>
+                </tr>
+                <tr>
+                  <td>140</td>
+                  <td dir="ltr">T20 → T20 → D10</td>
+                </tr>
+                <tr>
+                  <td>141</td>
+                  <td dir="ltr">T20 → T19 → D12</td>
+                </tr>
+                <tr>
+                  <td>142</td>
+                  <td dir="ltr">T20 → T20 → D11</td>
+                </tr>
+                <tr>
+                  <td>143</td>
+                  <td dir="ltr">T20 → T19 → D13</td>
+                </tr>
+                <tr>
+                  <td>144</td>
+                  <td dir="ltr">T20 → T20 → D12</td>
+                </tr>
+                <tr>
+                  <td>145</td>
+                  <td dir="ltr">T20 → T19 → D14</td>
+                </tr>
+                <tr>
+                  <td>146</td>
+                  <td dir="ltr">T20 → T20 → D13</td>
+                </tr>
+                <tr>
+                  <td>147</td>
+                  <td dir="ltr">T20 → T19 → D15</td>
+                </tr>
+                <tr>
+                  <td>148</td>
+                  <td dir="ltr">T20 → T20 → D14</td>
+                </tr>
+                <tr>
+                  <td>149</td>
+                  <td dir="ltr">T20 → T19 → D16</td>
+                </tr>
+                <tr>
+                  <td>150</td>
+                  <td dir="ltr">T20 → T20 → D15</td>
+                </tr>
+                <tr>
+                  <td>151</td>
+                  <td dir="ltr">T20 → T19 → D17</td>
+                </tr>
+                <tr>
+                  <td>152</td>
+                  <td dir="ltr">T20 → T20 → D16</td>
+                </tr>
+                <tr>
+                  <td>153</td>
+                  <td dir="ltr">T20 → T19 → D18</td>
+                </tr>
+                <tr>
+                  <td>154</td>
+                  <td dir="ltr">T20 → T20 → D17</td>
+                </tr>
+                <tr>
+                  <td>155</td>
+                  <td dir="ltr">T20 → T19 → D19</td>
+                </tr>
+                <tr>
+                  <td>156</td>
+                  <td dir="ltr">T20 → T20 → D18</td>
+                </tr>
+                <tr>
+                  <td>157</td>
+                  <td dir="ltr">T20 → T19 → D20</td>
+                </tr>
+                <tr>
+                  <td>158</td>
+                  <td dir="ltr">T20 → T20 → D19</td>
+                </tr>
+                <tr>
+                  <td>159</td>
+                  <td dir="ltr">No three-dart checkout</td>
+                </tr>
+                <tr>
+                  <td>160</td>
+                  <td dir="ltr">T20 → T20 → D20</td>
+                </tr>
+                <tr>
+                  <td>161</td>
+                  <td dir="ltr">T20 → T17 → Bull</td>
+                </tr>
+                <tr>
+                  <td>162</td>
+                  <td dir="ltr">No three-dart checkout</td>
+                </tr>
+                <tr>
+                  <td>163</td>
+                  <td dir="ltr">No three-dart checkout</td>
+                </tr>
+                <tr>
+                  <td>164</td>
+                  <td dir="ltr">T20 → T18 → Bull</td>
+                </tr>
+                <tr>
+                  <td>165</td>
+                  <td dir="ltr">No three-dart checkout</td>
+                </tr>
+                <tr>
+                  <td>166</td>
+                  <td dir="ltr">No three-dart checkout</td>
+                </tr>
+                <tr>
+                  <td>167</td>
+                  <td dir="ltr">T20 → T19 → Bull</td>
+                </tr>
+                <tr>
+                  <td>168</td>
+                  <td dir="ltr">No three-dart checkout</td>
+                </tr>
+                <tr>
+                  <td>169</td>
+                  <td dir="ltr">No three-dart checkout</td>
+                </tr>
+                <tr>
+                  <td>170</td>
+                  <td dir="ltr">T20 → T20 → Bull</td>
+                </tr>
+              </tbody>
+            </table>
+          </details>
+        </section>
       </article>
     </main>
     <footer>
@@ -251,6 +1028,7 @@
       </p>
       <a href="https://nirb1991.github.io/Ton80-privacy-policy/">App privacy</a>
     </footer>
-    <script src="/assets/site.js?v=2" defer></script>
+    <script src="/assets/site.js?v=3" defer></script>
+    <script type="module" src="/assets/calculators.mjs?v=3"></script>
   </body>
 </html>
