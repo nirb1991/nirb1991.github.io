@@ -1380,3 +1380,6 @@ button.playing-card:hover {
 .darts-demo .score-presets button:hover {
   color: var(--ink);
 }
+.bank-demo input:not([type="range"]) {
+  margin: 0;
+}

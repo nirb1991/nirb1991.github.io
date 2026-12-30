@@ -26,6 +26,7 @@ if (bank) {
     message.textContent = "";
     copy.hidden = true;
     copyText = "";
+    copy.textContent = hebrew ? "העתקת התוצאה" : "Copy result";
   }
   function updateRowControls() {
     add.disabled = rows.children.length >= 20;
