@@ -47,6 +47,13 @@ if (isHome) {
     "יש עוד מה לגלות. הכרטיסים האלה פותחים את App Store, עם הפרטים והמחיר העדכניים.",
   );
 } else {
+  const lesson = document.querySelector("[data-portfolio-lesson]");
+  if (lesson)
+    addStep(
+      "[data-portfolio-lesson]",
+      lesson.dataset.aceTip,
+      lesson.dataset.aceTip,
+    );
   addStep(
     "[data-checkout-calculator]",
     "Enter your remaining score and darts left. Try 170, then 169, to see the difference.",
