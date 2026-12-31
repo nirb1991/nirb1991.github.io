@@ -31,7 +31,7 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css?v=3" />
+    <link rel="stylesheet" href="/assets/site.css?v=4" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -313,7 +313,33 @@
         >פרטיות האפליקציה</a
       >
     </footer>
-    <script src="/assets/site.js?v=3" defer></script>
+    <script src="/assets/site.js?v=4" defer></script>
     <script type="module" src="/assets/calculators.mjs?v=3"></script>
+    <div class="ace-dock" data-ace-dock inert aria-hidden="true">
+      <aside class="ace-guide" data-ace-panel hidden aria-label="המדריך של Ace">
+        <div class="ace-guide-heading">
+          <strong>בואו נסייר עם Ace</strong
+          ><button type="button" data-ace-close aria-label="סגירה">×</button>
+        </div>
+        <p data-ace-message role="status">בואו נסדר את ההתחשבנות.</p>
+        <div class="ace-guide-actions">
+          <button type="button" data-ace-start>הראו לי ↗</button
+          ><button type="button" data-ace-back hidden>הקודם</button
+          ><button type="button" data-ace-next hidden>הבא →</button>
+        </div>
+        <span class="ace-step" data-ace-step></span>
+      </aside>
+      <button
+        type="button"
+        class="ace-dock-button"
+        data-ace-open
+        aria-label="עזרה מ־Ace"
+        aria-expanded="false"
+      >
+        <span class="ace-sprite" data-ace-sprite aria-hidden="true"></span
+        ><span class="ace-dock-label">סיור עם Ace</span>
+      </button>
+    </div>
+    <script src="/assets/ace.js?v=1" defer></script>
   </body>
 </html>

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nir Barzilay — App Guides for Darts, Solitaire &amp; Poker</title>
+    <title>Nir Barzilay — Independent Apps, Games & Useful Tools</title>
     <meta
       name="description"
-      content="Practical guides from the developer of Ton80, Solitaire and Night Bank. Learn 501 darts scoring, choose a Solitaire game, and settle a home poker night."
+      content="Explore ten apps by Nir Barzilay with Ace, your guide to puzzles, darts scoring, home poker, alphabet learning and Mac clipboard tools."
     />
     <link rel="canonical" href="https://nirb1991.github.io/" />
     <meta
@@ -15,11 +15,11 @@
     />
     <meta
       property="og:title"
-      content="Nir Barzilay — App Guides for Darts, Solitaire &amp; Poker"
+      content="Nir Barzilay — Independent Apps, Games & Useful Tools"
     />
     <meta
       property="og:description"
-      content="Practical guides from the developer of Ton80, Solitaire and Night Bank. Learn 501 darts scoring, choose a Solitaire game, and settle a home poker night."
+      content="Explore ten apps by Nir Barzilay with Ace, your guide to puzzles, darts scoring, home poker, alphabet learning and Mac clipboard tools."
     />
     <meta property="og:url" content="https://nirb1991.github.io/" />
     <meta property="og:type" content="website" />
@@ -29,12 +29,12 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css?v=3" />
+    <link rel="stylesheet" href="/assets/site.css?v=4" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Nir Barzilay — App Guides for Darts, Solitaire &amp; Poker",
+        "name": "Nir Barzilay — Independent Apps, Games & Useful Tools",
         "url": "https://nirb1991.github.io/",
         "inLanguage": "en",
         "author": { "@type": "Person", "name": "Nir Barzilay" }
@@ -73,38 +73,76 @@
       <section class="home-hero">
         <div class="hero-copy">
           <p class="eyebrow">Made by Nir Barzilay</p>
-          <h1>Small apps.<br /><em>Great play.</em></h1>
+          <h1>Small apps.<br /><em>Big little moments.</em></h1>
           <p class="lead">
-            From your first 501 to your last card. Find a little more play in
-            the everyday.
+            Games for a good break. Tools for an easier day. Ace will help you
+            find your next favorite.
           </p>
           <a class="button" href="#apps"
-            >Find your next game <span aria-hidden="true">↘</span></a
+            >Meet the apps <span aria-hidden="true">↘</span></a
           >
         </div>
-        <div class="play-scene" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="scene-card card-red">
-            <span>A ♥</span><b>♥</b><span>A ♥</span>
+        <div class="ace-stage">
+          <div class="ace-stage-orbit" aria-hidden="true"></div>
+          <div class="ace-stage-orbit second" aria-hidden="true"></div>
+          <div class="ace-intro">
+            <span class="ace-name">ACE</span>
+            <p>Hey, I’m Ace.<br />What are we trying today?</p>
           </div>
-          <div class="scene-card card-black">
-            <span>K ♠</span><b>♠</b><span>K ♠</span>
+          <button
+            class="ace-hero-button"
+            type="button"
+            data-ace-greet
+            aria-label="Say hello to Ace"
+          >
+            <span
+              class="ace-sprite ace-large"
+              data-ace-sprite
+              aria-hidden="true"
+            ></span>
+          </button>
+          <div class="ace-stage-floor" aria-hidden="true"></div>
+          <div class="ace-greeting" data-ace-greeting role="status">
+            Tap me. I’ve got moves.
           </div>
-          <div class="score-token">
-            <small>TON80</small><strong>501</strong><span>GAME ON ↗</span>
-          </div>
-          <div class="chip-token">NB<span>HOME GAME</span></div>
-          <div class="scene-caption">A good move starts here.</div>
+          <button
+            class="motion-toggle"
+            type="button"
+            data-motion-toggle
+            aria-pressed="false"
+          >
+            Pause motion
+          </button>
         </div>
       </section>
       <section class="app-section" id="apps">
         <div class="section-heading">
-          <h2>Pick your kind of play.</h2>
-          <p>Real apps. A few helpful pointers.</p>
+          <h2>Find your kind of app.</h2>
+          <p>Ten independent apps. A little something for everyone.</p>
+        </div>
+        <div class="app-filters" role="group" aria-label="Filter apps">
+          <button type="button" data-filter="all" aria-pressed="true">
+            All apps <span>10</span></button
+          ><button type="button" data-filter="puzzles" aria-pressed="false">
+            Puzzles & play</button
+          ><button type="button" data-filter="tools" aria-pressed="false">
+            Useful tools</button
+          ><button type="button" data-filter="kids" aria-pressed="false">
+            For kids</button
+          ><span
+            class="filter-count"
+            data-filter-count
+            aria-live="polite"
+          ></span>
         </div>
         <div class="showcase-grid">
-          <article class="app-showcase ton80">
+          <a
+            class="app-showcase ton80"
+            href="/guides/how-to-score-501-darts/"
+            aria-label="Ton80 — darts checkout calculator"
+            data-app-category="tools"
+            data-app-name="ton80"
+          >
             <div class="showcase-copy">
               <img
                 class="app-icon"
@@ -119,8 +157,9 @@
                 Find a finish with one, two or three darts. Then keep score with
                 Ton80.
               </p>
-              <a class="text-link" href="/guides/how-to-score-501-darts/"
-                >Darts checkout calculator <span aria-hidden="true">↗</span></a
+              <span class="text-link"
+                >Darts checkout calculator
+                <span aria-hidden="true">↗</span></span
               >
             </div>
             <div class="showcase-image">
@@ -132,8 +171,14 @@
                 loading="lazy"
               />
             </div>
-          </article>
-          <article class="app-showcase solitaire">
+          </a>
+          <a
+            class="app-showcase solitaire"
+            href="/guides/klondike-spider-solitaire-iphone/"
+            aria-label="Solitaire — Klondike and Spider"
+            data-app-category="puzzles"
+            data-app-name="solitaire"
+          >
             <div class="showcase-copy">
               <img
                 class="app-icon"
@@ -145,11 +190,9 @@
               <p class="eyebrow">SOLITAIRE</p>
               <h3>One more<br />clever move.</h3>
               <p>Klondike or Spider. Find a quieter kind of challenge.</p>
-              <a
-                class="text-link"
-                href="/guides/klondike-spider-solitaire-iphone/"
+              <span class="text-link"
                 >Ad-free Solitaire for iPhone
-                <span aria-hidden="true">↗</span></a
+                <span aria-hidden="true">↗</span></span
               >
             </div>
             <div class="showcase-image">
@@ -161,8 +204,14 @@
                 loading="lazy"
               />
             </div>
-          </article>
-          <article class="app-showcase night-bank">
+          </a>
+          <a
+            class="app-showcase night-bank"
+            href="/guides/settle-home-poker-game/"
+            aria-label="Night Bank — poker settlement calculator"
+            data-app-category="tools"
+            data-app-name="night-bank"
+          >
             <div class="showcase-copy">
               <img
                 class="app-icon"
@@ -176,9 +225,9 @@
               <p>
                 Enter your players and amounts. Get a payment list you can copy.
               </p>
-              <a class="text-link" href="/guides/settle-home-poker-game/"
+              <span class="text-link"
                 >Poker settlement calculator
-                <span aria-hidden="true">↗</span></a
+                <span aria-hidden="true">↗</span></span
               >
             </div>
             <div class="showcase-image">
@@ -190,9 +239,149 @@
                 loading="lazy"
               />
             </div>
-          </article>
+          </a>
         </div>
       </section>
+      <div class="catalog-grid" aria-label="More apps">
+        <a
+          class="catalog-card sudoku"
+          href="https://apps.apple.com/us/app/id6755075451?pt=127775645&amp;ct=ace-web-sudoku&amp;mt=8"
+          data-app-category="puzzles"
+          data-app-name="sudoku"
+          aria-label="My Sudoku — View on the App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/sudoku-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>My Sudoku</h3>
+          <p>Classic Sudoku, daily challenges, hints and themes.</p>
+          <span class="catalog-action">View on the App Store ↗</span></a
+        ><a
+          class="catalog-card math-loom"
+          href="https://apps.apple.com/us/app/id6758448605?pt=127775645&amp;ct=ace-web-math-loom&amp;mt=8"
+          data-app-category="puzzles"
+          data-app-name="math-loom"
+          aria-label="Math Loom — View on the App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/math-loom-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>Math Loom</h3>
+          <p>Offline math crosswords across five difficulty levels.</p>
+          <span class="catalog-action">View on the App Store ↗</span></a
+        ><a
+          class="catalog-card amaze"
+          href="https://apps.apple.com/us/app/id6756541563?pt=127775645&amp;ct=ace-web-amaze&amp;mt=8"
+          data-app-category="puzzles"
+          data-app-name="amaze"
+          aria-label="Amaze — View on the App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/amaze-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>Amaze</h3>
+          <p>Classic mazes and a 100-level Adventure.</p>
+          <span class="catalog-action">View on the App Store ↗</span></a
+        ><a
+          class="catalog-card dragon-word-sort"
+          href="https://apps.apple.com/us/app/id6849096413?pt=127775645&amp;ct=ace-web-dragon-word-sort&amp;mt=8"
+          data-app-category="puzzles"
+          data-app-name="dragon-word-sort"
+          aria-label="Dragon Word Sort — View on the App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/dragon-word-sort-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>Dragon Word Sort</h3>
+          <p>
+            Sort word cards into categories and collect illustrated postcards.
+          </p>
+          <span class="catalog-action">View on the App Store ↗</span></a
+        ><a
+          class="catalog-card emoji-quiz"
+          href="https://apps.apple.com/us/app/id6760950063?pt=127775645&amp;ct=ace-web-emoji-quiz&amp;mt=8"
+          data-app-category="puzzles"
+          data-app-name="emoji-quiz"
+          aria-label="Emoji Quiz — View on the App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/emoji-quiz-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>Emoji Quiz</h3>
+          <p>Turn emoji clues into words in English or Hebrew.</p>
+          <span class="catalog-action">View on the App Store ↗</span></a
+        ><a
+          class="catalog-card abc-learn"
+          href="https://apps.apple.com/us/app/id6744753346?pt=127775645&amp;ct=ace-web-abc-learn&amp;mt=8"
+          data-app-category="kids"
+          data-app-name="abc-learn"
+          aria-label="ABC Learn — View on the App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/abc-learn-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>ABC Learn</h3>
+          <p>Letter and name games for early learners.</p>
+          <span class="catalog-action">View on the App Store ↗</span></a
+        ><a
+          class="catalog-card copyweave"
+          href="https://apps.apple.com/us/app/id6824842821?pt=127775645&amp;ct=ace-web-copyweave&amp;mt=8"
+          data-app-category="tools"
+          data-app-name="copyweave"
+          aria-label="Copyweave — View on the App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/copyweave-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">Mac</p>
+          <h3>Copyweave</h3>
+          <p>
+            Find copied text, links and images in your Mac clipboard history.
+          </p>
+          <span class="catalog-action">View on the App Store ↗</span></a
+        >
+      </div>
     </main>
     <footer>
       <p>
@@ -203,6 +392,36 @@
         >Apps on the App Store</a
       >
     </footer>
-    <script src="/assets/site.js?v=3" defer></script>
+    <script src="/assets/site.js?v=4" defer></script>
+    <div class="ace-dock" data-ace-dock inert aria-hidden="true">
+      <aside class="ace-guide" data-ace-panel hidden aria-label="Ace’s guide">
+        <div class="ace-guide-heading">
+          <strong>A little help from Ace</strong
+          ><button type="button" data-ace-close aria-label="Close Ace guide">
+            ×
+          </button>
+        </div>
+        <p data-ace-message role="status">
+          Ten apps. Let’s find your favorite.
+        </p>
+        <div class="ace-guide-actions">
+          <button type="button" data-ace-start>Show me around ↗</button
+          ><button type="button" data-ace-back hidden>Back</button
+          ><button type="button" data-ace-next hidden>Next →</button>
+        </div>
+        <span class="ace-step" data-ace-step></span>
+      </aside>
+      <button
+        type="button"
+        class="ace-dock-button"
+        data-ace-open
+        aria-label="Ask Ace for a quick tour"
+        aria-expanded="false"
+      >
+        <span class="ace-sprite" data-ace-sprite aria-hidden="true"></span
+        ><span class="ace-dock-label">Meet Ace</span>
+      </button>
+    </div>
+    <script src="/assets/ace.js?v=1" defer></script>
   </body>
 </html>

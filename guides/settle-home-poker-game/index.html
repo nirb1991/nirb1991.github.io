@@ -31,7 +31,7 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css?v=3" />
+    <link rel="stylesheet" href="/assets/site.css?v=4" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -363,7 +363,35 @@
         >App privacy</a
       >
     </footer>
-    <script src="/assets/site.js?v=3" defer></script>
+    <script src="/assets/site.js?v=4" defer></script>
     <script type="module" src="/assets/calculators.mjs?v=3"></script>
+    <div class="ace-dock" data-ace-dock inert aria-hidden="true">
+      <aside class="ace-guide" data-ace-panel hidden aria-label="Ace’s guide">
+        <div class="ace-guide-heading">
+          <strong>A little help from Ace</strong
+          ><button type="button" data-ace-close aria-label="Close Ace guide">
+            ×
+          </button>
+        </div>
+        <p data-ace-message role="status">I’ll help you settle the table.</p>
+        <div class="ace-guide-actions">
+          <button type="button" data-ace-start>Show me around ↗</button
+          ><button type="button" data-ace-back hidden>Back</button
+          ><button type="button" data-ace-next hidden>Next →</button>
+        </div>
+        <span class="ace-step" data-ace-step></span>
+      </aside>
+      <button
+        type="button"
+        class="ace-dock-button"
+        data-ace-open
+        aria-label="Ask Ace for a quick tour"
+        aria-expanded="false"
+      >
+        <span class="ace-sprite" data-ace-sprite aria-hidden="true"></span
+        ><span class="ace-dock-label">Meet Ace</span>
+      </button>
+    </div>
+    <script src="/assets/ace.js?v=1" defer></script>
   </body>
 </html>

@@ -31,7 +31,9 @@ if ("IntersectionObserver" in window && !reducedMotion) {
     { threshold: 0.08 },
   );
   document
-    .querySelectorAll(".app-showcase, .article section, .download")
+    .querySelectorAll(
+      ".app-showcase, .catalog-card, .article section, .download",
+    )
     .forEach((element) => {
       element.classList.add("reveal");
       observer.observe(element);

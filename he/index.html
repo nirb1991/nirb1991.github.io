@@ -6,7 +6,7 @@
     <title>האפליקציות והמדריכים של Nir Barzilay</title>
     <meta
       name="description"
-      content="מדריכים לדארטס, סוליטר ופוקר ביתי מאת Nir Barzilay. בוחרים אפליקציה, לומדים את הכללים ומנסים דוגמה קצרה."
+      content="מגלים עשר אפליקציות של Nir Barzilay עם Ace — משחקי חשיבה, דארטס, פוקר ביתי, לימוד אותיות וכלים למק."
     />
     <link rel="canonical" href="https://nirb1991.github.io/he/" />
     <meta
@@ -16,7 +16,7 @@
     <meta property="og:title" content="האפליקציות והמדריכים של Nir Barzilay" />
     <meta
       property="og:description"
-      content="מדריכים לדארטס, סוליטר ופוקר ביתי מאת Nir Barzilay. בוחרים אפליקציה, לומדים את הכללים ומנסים דוגמה קצרה."
+      content="מגלים עשר אפליקציות של Nir Barzilay עם Ace — משחקי חשיבה, דארטס, פוקר ביתי, לימוד אותיות וכלים למק."
     />
     <meta property="og:url" content="https://nirb1991.github.io/he/" />
     <meta property="og:type" content="website" />
@@ -26,7 +26,7 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css?v=3" />
+    <link rel="stylesheet" href="/assets/site.css?v=4" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -82,20 +82,37 @@
             >בוחרים משחק <span aria-hidden="true">↘</span></a
           >
         </div>
-        <div class="play-scene" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="scene-card card-red">
-            <span>A ♥</span><b>♥</b><span>A ♥</span>
+        <div class="ace-stage">
+          <div class="ace-stage-orbit" aria-hidden="true"></div>
+          <div class="ace-stage-orbit second" aria-hidden="true"></div>
+          <div class="ace-intro">
+            <span class="ace-name">ACE</span>
+            <p>היי, אני Ace.<br />מה בא לכם לנסות?</p>
           </div>
-          <div class="scene-card card-black">
-            <span>K ♠</span><b>♠</b><span>K ♠</span>
+          <button
+            class="ace-hero-button"
+            type="button"
+            data-ace-greet
+            aria-label="תגידו שלום ל־Ace"
+          >
+            <span
+              class="ace-sprite ace-large"
+              data-ace-sprite
+              aria-hidden="true"
+            ></span>
+          </button>
+          <div class="ace-stage-floor" aria-hidden="true"></div>
+          <div class="ace-greeting" data-ace-greeting role="status">
+            לחצו עליי כדי להגיד שלום
           </div>
-          <div class="score-token">
-            <small>TON80</small><strong>501</strong><span>GAME ON ↗</span>
-          </div>
-          <div class="chip-token">NB<span>HOME GAME</span></div>
-          <div class="scene-caption">תורכם לשחק</div>
+          <button
+            class="motion-toggle"
+            type="button"
+            data-motion-toggle
+            aria-pressed="false"
+          >
+            השהיית תנועה
+          </button>
         </div>
       </section>
       <section class="app-section" id="apps">
@@ -103,8 +120,29 @@
           <h2>בחרו את הרגע שלכם.</h2>
           <p>מדריכים אמיתיים. אפליקציות משלנו.</p>
         </div>
+        <div class="app-filters" role="group" aria-label="סינון אפליקציות">
+          <button type="button" data-filter="all" aria-pressed="true">
+            הכול <span>10</span></button
+          ><button type="button" data-filter="puzzles" aria-pressed="false">
+            משחקי חשיבה</button
+          ><button type="button" data-filter="tools" aria-pressed="false">
+            כלים שימושיים</button
+          ><button type="button" data-filter="kids" aria-pressed="false">
+            לילדים</button
+          ><span
+            class="filter-count"
+            data-filter-count
+            aria-live="polite"
+          ></span>
+        </div>
         <div class="showcase-grid">
-          <article class="app-showcase ton80">
+          <a
+            class="app-showcase ton80"
+            href="/he/guides/how-to-score-501-darts/"
+            aria-label="Ton80 — מחשבון סיומים"
+            data-app-category="tools"
+            data-app-name="ton80"
+          >
             <div class="showcase-copy">
               <img
                 class="app-icon"
@@ -116,8 +154,8 @@
               <p class="eyebrow">DARTS</p>
               <h3>מתמקדים<br />בדאבל הבא.</h3>
               <p>סופרים 501, לומדים סיום ומתאמנים מול הבוט.</p>
-              <a class="text-link" href="/he/guides/how-to-score-501-darts/"
-                >איך סופרים 501? <span aria-hidden="true">↗</span></a
+              <span class="text-link"
+                >איך סופרים 501? <span aria-hidden="true">↗</span></span
               >
             </div>
             <div class="showcase-image">
@@ -129,8 +167,14 @@
                 loading="lazy"
               />
             </div>
-          </article>
-          <article class="app-showcase solitaire">
+          </a>
+          <a
+            class="app-showcase solitaire"
+            href="/he/guides/klondike-spider-solitaire-iphone/"
+            aria-label="סוליטר — קלונדייק וספיידר"
+            data-app-category="puzzles"
+            data-app-name="solitaire"
+          >
             <div class="showcase-copy">
               <img
                 class="app-icon"
@@ -142,10 +186,8 @@
               <p class="eyebrow">SOLITAIRE</p>
               <h3>עוד מהלך<br />אחד חכם.</h3>
               <p>קלונדייק או ספיידר. מוצאים את האתגר הבא.</p>
-              <a
-                class="text-link"
-                href="/he/guides/klondike-spider-solitaire-iphone/"
-                >בוחרים סוליטר <span aria-hidden="true">↗</span></a
+              <span class="text-link"
+                >בוחרים סוליטר <span aria-hidden="true">↗</span></span
               >
             </div>
             <div class="showcase-image">
@@ -157,8 +199,14 @@
                 loading="lazy"
               />
             </div>
-          </article>
-          <article class="app-showcase night-bank">
+          </a>
+          <a
+            class="app-showcase night-bank"
+            href="/he/guides/poker-night-settlement/"
+            aria-label="Night Bank — מחשבון התחשבנות"
+            data-app-category="tools"
+            data-app-name="night-bank"
+          >
             <div class="showcase-copy">
               <img
                 class="app-icon"
@@ -170,8 +218,8 @@
               <p class="eyebrow">HOME POKER</p>
               <h3>חברים טובים.<br />חשבון מסודר.</h3>
               <p>כניסות, קניות חוזרות והתחשבנות ברורה לכולם.</p>
-              <a class="text-link" href="/he/guides/poker-night-settlement/"
-                >איך מסיימים את החשבון? <span aria-hidden="true">↗</span></a
+              <span class="text-link"
+                >איך מסיימים את החשבון? <span aria-hidden="true">↗</span></span
               >
             </div>
             <div class="showcase-image">
@@ -183,9 +231,145 @@
                 loading="lazy"
               />
             </div>
-          </article>
+          </a>
         </div>
       </section>
+      <div class="catalog-grid" aria-label="עוד אפליקציות">
+        <a
+          class="catalog-card sudoku"
+          href="https://apps.apple.com/il/app/id6755075451?pt=127775645&amp;ct=ace-web-sudoku&amp;mt=8"
+          data-app-category="puzzles"
+          data-app-name="sudoku"
+          aria-label="My Sudoku — פתיחה ב־App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/sudoku-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>My Sudoku</h3>
+          <p>סודוקו יומי, רמזים וערכות עיצוב.</p>
+          <span class="catalog-action">לצפייה ב־App Store ↗</span></a
+        ><a
+          class="catalog-card math-loom"
+          href="https://apps.apple.com/il/app/id6758448605?pt=127775645&amp;ct=ace-web-math-loom&amp;mt=8"
+          data-app-category="puzzles"
+          data-app-name="math-loom"
+          aria-label="Math Loom — פתיחה ב־App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/math-loom-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>Math Loom</h3>
+          <p>תשבצי חשבון אופליין בחמש רמות קושי.</p>
+          <span class="catalog-action">לצפייה ב־App Store ↗</span></a
+        ><a
+          class="catalog-card amaze"
+          href="https://apps.apple.com/il/app/id6756541563?pt=127775645&amp;ct=ace-web-amaze&amp;mt=8"
+          data-app-category="puzzles"
+          data-app-name="amaze"
+          aria-label="Amaze — פתיחה ב־App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/amaze-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>Amaze</h3>
+          <p>מבוכים קלאסיים והרפתקה של מאה שלבים.</p>
+          <span class="catalog-action">לצפייה ב־App Store ↗</span></a
+        ><a
+          class="catalog-card dragon-word-sort"
+          href="https://apps.apple.com/il/app/id6849096413?pt=127775645&amp;ct=ace-web-dragon-word-sort&amp;mt=8"
+          data-app-category="puzzles"
+          data-app-name="dragon-word-sort"
+          aria-label="Dragon Word Sort — פתיחה ב־App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/dragon-word-sort-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>Dragon Word Sort</h3>
+          <p>מסדרים מילים לקטגוריות ואוספים גלויות מאוירות.</p>
+          <span class="catalog-action">לצפייה ב־App Store ↗</span></a
+        ><a
+          class="catalog-card emoji-quiz"
+          href="https://apps.apple.com/il/app/id6760950063?pt=127775645&amp;ct=ace-web-emoji-quiz&amp;mt=8"
+          data-app-category="puzzles"
+          data-app-name="emoji-quiz"
+          aria-label="Emoji Quiz — פתיחה ב־App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/emoji-quiz-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>Emoji Quiz</h3>
+          <p>פותרים רמזי אימוג׳י ומגלים מילים בעברית ובאנגלית.</p>
+          <span class="catalog-action">לצפייה ב־App Store ↗</span></a
+        ><a
+          class="catalog-card abc-learn"
+          href="https://apps.apple.com/il/app/id6744753346?pt=127775645&amp;ct=ace-web-abc-learn&amp;mt=8"
+          data-app-category="kids"
+          data-app-name="abc-learn"
+          aria-label="ABC Learn — פתיחה ב־App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/abc-learn-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">iPhone & iPad</p>
+          <h3>ABC Learn</h3>
+          <p>משחקי אותיות ושמות לילדים בתחילת הדרך.</p>
+          <span class="catalog-action">לצפייה ב־App Store ↗</span></a
+        ><a
+          class="catalog-card copyweave"
+          href="https://apps.apple.com/il/app/id6824842821?pt=127775645&amp;ct=ace-web-copyweave&amp;mt=8"
+          data-app-category="tools"
+          data-app-name="copyweave"
+          aria-label="Copyweave — פתיחה ב־App Store"
+          ><div class="catalog-icon-wrap">
+            <img
+              src="/assets/copyweave-icon.jpg"
+              width="76"
+              height="76"
+              alt=""
+              loading="lazy"
+            /><span aria-hidden="true">↗</span>
+          </div>
+          <p class="eyebrow">Mac</p>
+          <h3>Copyweave</h3>
+          <p>מוצאים טקסטים, קישורים ותמונות בהיסטוריית ההעתקות במק.</p>
+          <span class="catalog-action">לצפייה ב־App Store ↗</span></a
+        >
+      </div>
     </main>
     <footer>
       <p>
@@ -196,6 +380,32 @@
         >לאפליקציות ב־App Store</a
       >
     </footer>
-    <script src="/assets/site.js?v=3" defer></script>
+    <script src="/assets/site.js?v=4" defer></script>
+    <div class="ace-dock" data-ace-dock inert aria-hidden="true">
+      <aside class="ace-guide" data-ace-panel hidden aria-label="המדריך של Ace">
+        <div class="ace-guide-heading">
+          <strong>בואו נסייר עם Ace</strong
+          ><button type="button" data-ace-close aria-label="סגירה">×</button>
+        </div>
+        <p data-ace-message role="status">עשר אפליקציות. נמצא את האחת שלכם.</p>
+        <div class="ace-guide-actions">
+          <button type="button" data-ace-start>הראו לי ↗</button
+          ><button type="button" data-ace-back hidden>הקודם</button
+          ><button type="button" data-ace-next hidden>הבא →</button>
+        </div>
+        <span class="ace-step" data-ace-step></span>
+      </aside>
+      <button
+        type="button"
+        class="ace-dock-button"
+        data-ace-open
+        aria-label="עזרה מ־Ace"
+        aria-expanded="false"
+      >
+        <span class="ace-sprite" data-ace-sprite aria-hidden="true"></span
+        ><span class="ace-dock-label">סיור עם Ace</span>
+      </button>
+    </div>
+    <script src="/assets/ace.js?v=1" defer></script>
   </body>
 </html>
