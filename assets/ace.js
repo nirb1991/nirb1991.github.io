@@ -11,7 +11,7 @@ const aceStep = document.querySelector("[data-ace-step]");
 const sprites = document.querySelectorAll("[data-ace-sprite]");
 const heroButton = document.querySelector("[data-ace-greet]");
 const greeting = document.querySelector("[data-ace-greeting]");
-const motionToggle = document.querySelector("[data-motion-toggle]");
+const motionToggles = document.querySelectorAll("[data-motion-toggle]");
 const aceIntroMessage = aceMessage.textContent;
 const appName = document.body.dataset.app;
 const isHome = appName === "home";
@@ -43,8 +43,8 @@ if (isHome) {
   );
   addStep(
     ".catalog-grid",
-    "More to explore. These app cards open the App Store, where you can check the current offer.",
-    "יש עוד מה לגלות. הכרטיסים האלה פותחים את App Store, עם הפרטים והמחיר העדכניים.",
+    "More to explore. Each app card opens its guide. The guide links to the current App Store listing.",
+    "יש עוד מה לגלות. כל כרטיס פותח מדריך, ובמדריך יש קישור לדף המעודכן ב־App Store.",
   );
 } else {
   const lesson = document.querySelector("[data-portfolio-lesson]");
@@ -143,7 +143,7 @@ function clearHighlight() {
   if (highlighted) highlighted.classList.remove("ace-highlight");
   highlighted = null;
 }
-function closeTour() {
+function closeTour(restoreFocus = true) {
   acePanel.hidden = true;
   document.body.classList.remove("ace-tour-active");
   tourIndex = -1;
@@ -156,7 +156,7 @@ function closeTour() {
   clearHighlight();
   updateDock();
   const focusTarget = aceDock.inert && heroButton ? heroButton : aceOpen;
-  focusTarget.focus({ preventScroll: true });
+  if (restoreFocus) focusTarget.focus({ preventScroll: true });
 }
 function showStep(index) {
   if (!steps.length) return;
@@ -188,12 +188,14 @@ function showStep(index) {
         ? "הבא →"
         : "Next →";
   aceStep.textContent = `${tourIndex + 1} / ${steps.length}`;
+  // The initiating Start/Back control may now be hidden.
+  aceNext.focus({ preventScroll: true });
   document.body.style.setProperty(
     "--ace-guide-height",
     `${acePanel.offsetHeight}px`,
   );
   step.target.scrollIntoView({
-    behavior: motionPaused || aceReducedMotion.matches ? "auto" : "smooth",
+    behavior: "auto",
     block: "center",
   });
 }
@@ -206,14 +208,27 @@ aceOpen.addEventListener("click", () => {
   document.body.classList.add("ace-tour-active");
   aceOpen.setAttribute("aria-expanded", "true");
   updateDock();
+  document.querySelector("#ace-title").focus({ preventScroll: true });
   requestDance();
 });
-document.querySelector("[data-ace-close]").addEventListener("click", closeTour);
+document.querySelector("[data-ace-close]").addEventListener("click", () => closeTour());
 aceStart.addEventListener("click", () => showStep(0));
 aceBack.addEventListener("click", () => showStep(tourIndex - 1));
 aceNext.addEventListener("click", () => showStep(tourIndex + 1));
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !acePanel.hidden) closeTour();
+});
+document.addEventListener("focusin", (event) => {
+  if (aceDock.contains(event.target)) return;
+  // A nonmodal helper must not cover the next keyboard destination.
+  if (!acePanel.hidden) closeTour(false);
+  if (!aceDock.inert) {
+    const target = event.target.getBoundingClientRect();
+    const dock = aceDock.getBoundingClientRect();
+    if (target.right > dock.left && target.left < dock.right && target.bottom > dock.top && target.top < dock.bottom) {
+      event.target.scrollIntoView({ block: "center", behavior: "auto" });
+    }
+  }
 });
 if (heroButton) {
   const greetings = aceHebrew
@@ -249,9 +264,10 @@ function applyMotionState() {
     "motion-paused",
     motionPaused || aceReducedMotion.matches,
   );
-  if (motionToggle) {
+  motionToggles.forEach((motionToggle) => {
     motionToggle.disabled = aceReducedMotion.matches;
-    motionToggle.setAttribute("aria-pressed", String(motionPaused));
+    // The label describes the next action, so this is not an ARIA toggle.
+    motionToggle.removeAttribute("aria-pressed");
     motionToggle.textContent = motionPaused
       ? aceHebrew
         ? "הפעלת תנועה"
@@ -259,18 +275,21 @@ function applyMotionState() {
       : aceHebrew
         ? "השהיית תנועה"
         : "Pause motion";
+    if (aceReducedMotion.matches) motionToggle.textContent = aceHebrew ? "תנועה מצומצמת" : "Reduced motion";
+  });
+  if (motionPaused || aceReducedMotion.matches) {
+    window.cancelAnimationFrame(frameRequest);
+    frameRequest = 0;
+    resetSprites();
   }
-  if (aceReducedMotion.matches && motionToggle) {
-    motionToggle.textContent = aceHebrew ? "תנועה מצומצמת" : "Reduced motion";
-  }
-  if (motionPaused || aceReducedMotion.matches) resetSprites();
 }
-if (motionToggle)
+motionToggles.forEach((motionToggle) =>
   motionToggle.addEventListener("click", () => {
     motionPaused = !motionPaused;
     applyMotionState();
     requestDance();
-  });
+  }),
+);
 aceReducedMotion.addEventListener("change", () => {
   motionPaused = aceReducedMotion.matches;
   applyMotionState();

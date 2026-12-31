@@ -1,0 +1,47 @@
+/* Shared access improvements; no overlay or third-party widget. */
+:focus-visible { outline: 3px solid #073b44 !important; outline-offset: 3px !important; box-shadow: 0 0 0 6px #fffdf7 !important; }
+[tabindex="-1"]:focus { outline: 3px solid #073b44; outline-offset: 3px; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+button, summary, input, select { min-height: 44px; }
+input, select, textarea { border-color: #657267 !important; max-width: 100%; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid #9b2929 !important; }
+a, button, input, select, summary, [tabindex] { scroll-margin-block: 110px 180px; }
+header nav { flex-wrap: wrap; gap: 12px 20px; }
+header nav > a, footer > a { display: inline-flex; align-items: center; min-height: 44px; }
+.js .reveal { opacity: 1; transform: none; }
+.ace-stage { overflow: clip; }
+.hero.split::before { inset-inline: 0; }
+.ace-guide { max-width: calc(100vw - 36px); max-height: 70dvh; overflow: auto; }
+.ace-dock-button { filter: none; }
+.ace-guide-heading h2 { font: 700 14px/1.5 "DM Sans", Arial, sans-serif; margin: 0; }
+.ace-guide-heading button { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+.ace-motion { background: transparent; color: #173e33; border: 0; text-decoration: underline; padding: 8px 0; font-size: 13px; }
+.motion-toggle { font-size: 12px; color: #405444; bottom: 0; }
+.portfolio-lesson button { border-color: #657267; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-200%); padding: 10px 20px; background: #fff; color: #172c27; }
+.skip:focus { transform: none; }
+footer { padding-bottom: 180px; }
+.accessibility-content { max-width: 850px; margin: auto; padding: 36px 24px; }
+.accessibility-content h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.2; }
+.accessibility-content h2 { font-size: 25px; margin-top: 38px; }
+.accessibility-content a { overflow-wrap: anywhere; }
+.sudoku-example th { font: inherit; padding: 2px; font-size: 11px; }
+.sudoku-example td { position: relative; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 600px) {
+ header { position: relative; flex-wrap: wrap; gap: 6px; padding: 14px 18px; }
+ header nav { gap: 8px 16px; }
+ .home-hero h1 { font-size: clamp(42px, 12vw, 62px); overflow-wrap: anywhere; }
+ .wrap { padding-inline: 18px; }
+ .ace-stage { max-width: 100%; }
+ .ace-tour-active .ace-guide { top: 8px; max-height: 42dvh; }
+ .player-row { min-width: 0; }
+ .player-row label { min-width: 0; }
+ .article, main, section { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+ *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+ .js .reveal { opacity: 1; transform: none; }
+}
+@media print { .skip, .ace-dock, header, footer { display: none !important; } }

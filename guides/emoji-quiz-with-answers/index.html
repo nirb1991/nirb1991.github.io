@@ -41,7 +41,8 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/assets/emoji-quiz-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css?v=4" />
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=2" />
+    <link rel="stylesheet" href="/assets/site.css?v=6" />
     <link rel="stylesheet" href="/assets/portfolio-guides.css?v=1" />
     <script type="application/ld+json">
       {
@@ -61,13 +62,18 @@
         "mainEntityOfPage": "https://nirb1991.github.io/guides/emoji-quiz-with-answers/"
       }
     </script>
-  </head>
+  <link rel="stylesheet" href="/assets/accessibility.css?v=2" />
+<link rel="preload" href="/assets/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2" as="font" type="font/woff2" crossorigin>
+</head>
   <body data-app="emoji-quiz" data-page="portfolio-guide">
     <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="brand" href="/">Nir Barzilay<span> Independent apps</span></a>
       <nav aria-label="Navigation">
+        <a href="/accessibility/">Accessibility</a>
         <a href="/">Explore the apps</a
         ><span class="locale-note" lang="en">EN</span>
       </nav>
@@ -140,7 +146,7 @@
                   ><span class="sr-only">Answer for clue 1</span></label
                 ><input
                   id="emoji-1"
-                  data-emoji-answer="sunflower"
+                  aria-describedby="emoji-status" data-emoji-answer="sunflower"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -157,7 +163,7 @@
                   ><span class="sr-only">Answer for clue 2</span></label
                 ><input
                   id="emoji-2"
-                  data-emoji-answer="starfish"
+                  aria-describedby="emoji-status" data-emoji-answer="starfish"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -174,7 +180,7 @@
                   ><span class="sr-only">Answer for clue 3</span></label
                 ><input
                   id="emoji-3"
-                  data-emoji-answer="snowman"
+                  aria-describedby="emoji-status" data-emoji-answer="snowman"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -191,7 +197,7 @@
                   ><span class="sr-only">Answer for clue 4</span></label
                 ><input
                   id="emoji-4"
-                  data-emoji-answer="firetruck"
+                  aria-describedby="emoji-status" data-emoji-answer="firetruck"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -208,7 +214,7 @@
                   ><span class="sr-only">Answer for clue 5</span></label
                 ><input
                   id="emoji-5"
-                  data-emoji-answer="moonlight"
+                  aria-describedby="emoji-status" data-emoji-answer="moonlight"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -225,7 +231,7 @@
                   ><span class="sr-only">Answer for clue 6</span></label
                 ><input
                   id="emoji-6"
-                  data-emoji-answer="bookworm"
+                  aria-describedby="emoji-status" data-emoji-answer="bookworm"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -242,7 +248,7 @@
                   ><span class="sr-only">Answer for clue 7</span></label
                 ><input
                   id="emoji-7"
-                  data-emoji-answer="raincoat"
+                  aria-describedby="emoji-status" data-emoji-answer="raincoat"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -259,7 +265,7 @@
                   ><span class="sr-only">Answer for clue 8</span></label
                 ><input
                   id="emoji-8"
-                  data-emoji-answer="cupcake"
+                  aria-describedby="emoji-status" data-emoji-answer="cupcake"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -276,7 +282,7 @@
                   ><span class="sr-only">Answer for clue 9</span></label
                 ><input
                   id="emoji-9"
-                  data-emoji-answer="doorbell"
+                  aria-describedby="emoji-status" data-emoji-answer="doorbell"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -293,7 +299,7 @@
                   ><span class="sr-only">Answer for clue 10</span></label
                 ><input
                   id="emoji-10"
-                  data-emoji-answer="butterfly"
+                  aria-describedby="emoji-status" data-emoji-answer="butterfly"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -310,7 +316,7 @@
                   ><span class="sr-only">Answer for clue 11</span></label
                 ><input
                   id="emoji-11"
-                  data-emoji-answer="pancake"
+                  aria-describedby="emoji-status" data-emoji-answer="pancake"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -327,7 +333,7 @@
                   ><span class="sr-only">Answer for clue 12</span></label
                 ><input
                   id="emoji-12"
-                  data-emoji-answer="toothbrush"
+                  aria-describedby="emoji-status" data-emoji-answer="toothbrush"
                   type="text"
                   autocomplete="off"
                   maxlength="40"
@@ -342,7 +348,7 @@
               </button>
             </div>
           </form>
-          <p class="lesson-status" data-emoji-status role="status">
+          <p class="lesson-status" id="emoji-status" data-emoji-status role="status">
             Twelve clues. Take your time.
           </p>
           <details class="answer-key">
@@ -507,16 +513,17 @@
       </article>
     </main>
     <footer>
+      <a href="/accessibility/">Accessibility</a>
       <p>Independent apps and practical guides by Nir Barzilay.</p>
       <a href="https://apps.apple.com/us/developer/nir-barzilay/id1809199204"
         >Apps on the App Store</a
       >
     </footer>
-    <script src="/assets/site.js?v=4" defer></script>
+    <script src="/assets/site.js?v=6" defer></script>
     <div class="ace-dock" data-ace-dock inert aria-hidden="true">
-      <aside class="ace-guide" data-ace-panel hidden aria-label="Ace’s guide">
+      <aside class="ace-guide" id="ace-guide" data-ace-panel hidden aria-labelledby="ace-title">
         <div class="ace-guide-heading">
-          <strong>A little help from Ace</strong
+          <h2 id="ace-title" tabindex="-1">A little help from Ace</h2
           ><button type="button" data-ace-close aria-label="Close Ace guide">
             ×
           </button>
@@ -529,20 +536,21 @@
           ><button type="button" data-ace-back hidden>Back</button
           ><button type="button" data-ace-next hidden>Next →</button>
         </div>
+        <button type="button" class="ace-motion" data-motion-toggle aria-pressed="false">Pause motion</button>
         <span class="ace-step" data-ace-step></span>
       </aside>
       <button
         type="button"
         class="ace-dock-button"
         data-ace-open
-        aria-label="Ask Ace for a quick tour"
-        aria-expanded="false"
+        aria-label="Meet Ace: quick tour"
+        aria-controls="ace-guide" aria-expanded="false"
       >
         <span class="ace-sprite" data-ace-sprite aria-hidden="true"></span
         ><span class="ace-dock-label">Meet Ace</span>
       </button>
     </div>
-    <script src="/assets/ace.js?v=2" defer></script>
-    <script src="/assets/portfolio-lessons.mjs?v=1" type="module"></script>
+    <script src="/assets/ace.js?v=4" defer></script>
+    <script src="/assets/portfolio-lessons.mjs?v=2" type="module"></script>
   </body>
 </html>

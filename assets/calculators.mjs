@@ -27,6 +27,7 @@ if (bank) {
     copy.hidden = true;
     copyText = "";
     copy.textContent = hebrew ? "העתקת התוצאה" : "Copy result";
+    bank.querySelectorAll('[aria-invalid]').forEach((input) => input.removeAttribute('aria-invalid'));
   }
   function updateRowControls() {
     add.disabled = rows.children.length >= 20;
@@ -39,17 +40,19 @@ if (bank) {
     const row = document.createElement("div");
     row.className = "player-row";
     row.innerHTML = `
-      <label for="player-${id}">${hebrew ? "שם שחקן" : "Player name"}<input id="player-${id}" data-player-name maxlength="60" required></label>
-      <label for="buyin-${id}">${hebrew ? "סך הכניסות" : "Total buy-ins"}<input id="buyin-${id}" data-buy-in inputmode="decimal" placeholder="0.00" required></label>
-      <label for="cashout-${id}">${hebrew ? "פדיון סופי" : "Final cash-out"}<input id="cashout-${id}" data-cash-out inputmode="decimal" placeholder="0.00" required></label>
-      <button type="button" class="remove-player" data-remove-player aria-label="${hebrew ? "הסרת שחקן" : "Remove player"}">×</button>`;
+      <label for="player-${id}">${hebrew ? "שם שחקן" : "Player name"} ${id}<input id="player-${id}" aria-describedby="settlement-message" data-player-name maxlength="60" required></label>
+      <label for="buyin-${id}">${hebrew ? "סך הכניסות" : "Total buy-ins"} ${id}<input id="buyin-${id}" aria-describedby="settlement-message" data-buy-in inputmode="decimal" placeholder="0.00" required></label>
+      <label for="cashout-${id}">${hebrew ? "פדיון סופי" : "Final cash-out"} ${id}<input id="cashout-${id}" aria-describedby="settlement-message" data-cash-out inputmode="decimal" placeholder="0.00" required></label>
+      <button type="button" class="remove-player" data-remove-player aria-label="${hebrew ? "הסרת שחקן" : "Remove player"} ${id}">×</button>`;
     row.querySelector("[data-player-name]").value = name;
     row.querySelector("[data-buy-in]").value = buyIn;
     row.querySelector("[data-cash-out]").value = cashOut;
     row.querySelector("[data-remove-player]").addEventListener("click", () => {
+      const next = row.nextElementSibling || row.previousElementSibling;
       row.remove();
       invalidate();
       updateRowControls();
+      (next?.querySelector('input') || add).focus();
     });
     rows.append(row);
     updateRowControls();
@@ -82,6 +85,26 @@ if (bank) {
       cashOut: row.querySelector("[data-cash-out]").value,
     }));
     try {
+      const names = players.map((player) => player.name.trim().toLowerCase());
+      let firstInvalid = null;
+      [...rows.children].forEach((row, index) => {
+        const name = row.querySelector('[data-player-name]');
+        if (!names[index] || names.filter((value) => value === names[index]).length > 1) {
+          name.setAttribute('aria-invalid', 'true');
+          firstInvalid ||= name;
+        }
+        row.querySelectorAll('[data-buy-in], [data-cash-out]').forEach((input) => {
+          try { parseAmount(input.value); } catch {
+            input.setAttribute('aria-invalid', 'true');
+            firstInvalid ||= input;
+          }
+        });
+      });
+      if (firstInvalid) {
+        message.textContent = hebrew ? 'לכל שחקן נדרש שם ייחודי וסכומים חיוביים או אפס, עם עד שתי ספרות אחרי הנקודה.' : 'Give every player a unique name and a non-negative amount with up to two decimal places.';
+        firstInvalid.focus();
+        return;
+      }
       const settlement = settlePlayers(players);
       if (settlement.difference !== 0) {
         const difference = money(Math.abs(settlement.difference));
@@ -137,7 +160,9 @@ if (checkout) {
   const detail = checkout.querySelector("[data-checkout-detail]");
   const score = checkout.querySelector("[data-checkout-score]");
   const darts = checkout.querySelector("[data-checkout-darts]");
+  score.setAttribute('aria-describedby', 'checkout-detail');
   function calculate() {
+    score.removeAttribute('aria-invalid');
     try {
       const remaining = Number(score.value);
       const count = Number(darts.value);
@@ -153,10 +178,12 @@ if (checkout) {
           ? `אי אפשר לסיים ${remaining} ב־${count} חצים עם דאבל. בדקו את היתרה לאחר הזריקה הבאה.`
           : `${remaining} cannot be finished with ${count} dart${count === 1 ? "" : "s"} under double-out rules. Plan the next visit instead.`;
     } catch {
+      score.setAttribute('aria-invalid', 'true');
       result.textContent = hebrew ? "בדקו את הניקוד" : "Check your score";
       detail.textContent = hebrew
         ? "הזינו מספר שלם בין 2 ל־501."
         : "Enter a whole score from 2 to 501.";
+      score.focus();
     }
   }
   checkout.addEventListener("submit", (event) => {

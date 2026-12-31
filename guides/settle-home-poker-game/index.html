@@ -31,7 +31,8 @@
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/assets/solitaire-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css?v=4" />
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=2" />
+    <link rel="stylesheet" href="/assets/site.css?v=6" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -62,16 +63,21 @@
       hreflang="x-default"
       href="https://nirb1991.github.io/guides/settle-home-poker-game/"
     />
-  </head>
+  <link rel="stylesheet" href="/assets/accessibility.css?v=2" />
+<link rel="preload" href="/assets/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2" as="font" type="font/woff2" crossorigin>
+</head>
   <body data-page="tool" data-app="night-bank">
     <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="brand" href="/">Nir Barzilay<span> Independent apps</span></a>
       <nav aria-label="Navigation">
+        <a href="/accessibility/">Accessibility</a>
         <a href="/">Explore the apps</a>
         <details class="language">
-          <summary aria-label="Choose language">
+          <summary aria-label="Language: EN">
             <span aria-hidden="true">◎</span> EN
             <span class="chevron" aria-hidden="true">⌄</span>
           </summary>
@@ -128,7 +134,7 @@
             Include every rebuy in total buy-ins. Enter money values, not a raw
             chip count.
           </p>
-          <form data-settlement-calculator>
+          <form data-settlement-calculator novalidate>
             <label class="currency-label"
               >Currency<select data-currency>
                 <option value="USD">USD ($)</option>
@@ -145,7 +151,7 @@
               ><button type="submit">Calculate settlement</button>
             </div>
             <p
-              data-settlement-message
+              id="settlement-message" data-settlement-message
               role="status"
               class="calculator-message"
             ></p>
@@ -210,10 +216,10 @@
           <table>
             <thead>
               <tr>
-                <th>Player</th>
-                <th>Buy-ins</th>
-                <th>Final chips, in money</th>
-                <th>Net result</th>
+                <th scope="col">Player</th>
+                <th scope="col">Buy-ins</th>
+                <th scope="col">Final chips, in money</th>
+                <th scope="col">Net result</th>
               </tr>
             </thead>
             <tbody>
@@ -355,6 +361,7 @@
       </article>
     </main>
     <footer>
+      <a href="/accessibility/">Accessibility</a>
       <p>
         Guides by Nir Barzilay, developer of the featured apps. Examples are
         illustrative. Screenshots are from the apps’ App Store listings.
@@ -363,12 +370,12 @@
         >App privacy</a
       >
     </footer>
-    <script src="/assets/site.js?v=4" defer></script>
-    <script type="module" src="/assets/calculators.mjs?v=3"></script>
+    <script src="/assets/site.js?v=6" defer></script>
+    <script type="module" src="/assets/calculators.mjs?v=4"></script>
     <div class="ace-dock" data-ace-dock inert aria-hidden="true">
-      <aside class="ace-guide" data-ace-panel hidden aria-label="Ace’s guide">
+      <aside class="ace-guide" id="ace-guide" data-ace-panel hidden aria-labelledby="ace-title">
         <div class="ace-guide-heading">
-          <strong>A little help from Ace</strong
+          <h2 id="ace-title" tabindex="-1">A little help from Ace</h2
           ><button type="button" data-ace-close aria-label="Close Ace guide">
             ×
           </button>
@@ -379,19 +386,20 @@
           ><button type="button" data-ace-back hidden>Back</button
           ><button type="button" data-ace-next hidden>Next →</button>
         </div>
+        <button type="button" class="ace-motion" data-motion-toggle aria-pressed="false">Pause motion</button>
         <span class="ace-step" data-ace-step></span>
       </aside>
       <button
         type="button"
         class="ace-dock-button"
         data-ace-open
-        aria-label="Ask Ace for a quick tour"
-        aria-expanded="false"
+        aria-label="Meet Ace: quick tour"
+        aria-controls="ace-guide" aria-expanded="false"
       >
         <span class="ace-sprite" data-ace-sprite aria-hidden="true"></span
         ><span class="ace-dock-label">Meet Ace</span>
       </button>
     </div>
-    <script src="/assets/ace.js?v=2" defer></script>
+    <script src="/assets/ace.js?v=4" defer></script>
   </body>
 </html>

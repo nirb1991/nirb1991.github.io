@@ -117,13 +117,26 @@ if (emoji) {
       if (response) answered += 1;
       if (match) correct += 1;
       input.setAttribute("aria-invalid", String(Boolean(response) && !match));
+      const number = input.getAttribute('aria-label').match(/\d+/)[0];
+      let feedback = input.parentElement.querySelector('[data-answer-feedback]');
+      if (!feedback) {
+        feedback = document.createElement('span');
+        feedback.dataset.answerFeedback = '';
+        feedback.id = `answer-feedback-${number}`;
+        input.after(feedback);
+        input.setAttribute('aria-describedby', feedback.id);
+      }
+      feedback.textContent = !response ? 'Not answered.' : match ? 'Correct.' : 'Check this clue. The answer key explains the compound word.';
     });
     emoji.querySelector("[data-emoji-status]").textContent =
       `${correct} of 12 correct; ${answered} answered. Open the answer key below for explanations. Spaces and hyphens do not matter.`;
+    emoji.querySelector('[aria-invalid="true"]')?.focus();
   });
   emoji.querySelectorAll("input").forEach((input) =>
     input.addEventListener("input", () => {
       input.removeAttribute("aria-invalid");
+      const feedback = input.parentElement.querySelector('[data-answer-feedback]');
+      if (feedback) feedback.textContent = '';
       emoji.querySelector("[data-emoji-status]").textContent =
         "Your answers changed. Check them again when you are ready.";
     }),
@@ -137,10 +150,13 @@ if (nameCards) {
     event.preventDefault();
     const value = input.value.trim();
     if (!/^[a-zA-Z][a-zA-Z '\-]{0,23}$/.test(value)) {
+      input.setAttribute('aria-invalid', 'true');
       status.textContent =
         "Use 1–24 English letters, with optional spaces, apostrophes or hyphens.";
+      input.focus();
       return;
     }
+    input.removeAttribute('aria-invalid');
     nameCards.querySelector("[data-name-display]").textContent = value;
     nameCards.querySelector("[data-name-upper]").textContent =
       value.toUpperCase();
@@ -159,6 +175,7 @@ if (nameCards) {
       "Cards ready. Print them, then cut out and mix the letter tiles. Nothing is saved or sent.";
   });
   input.addEventListener("input", () => {
+    input.removeAttribute('aria-invalid');
     status.textContent = "Choose Make cards to update the printable sheet.";
   });
 }
@@ -184,6 +201,11 @@ if (mazeRoot) {
   const svg = mazeRoot.querySelector("svg");
   const status = mazeRoot.querySelector("[data-maze-status]");
   const ns = "http://www.w3.org/2000/svg";
+  const directions = ['up', 'right', 'down', 'left'];
+  function locationText() {
+    const exits = directions.filter((_, direction) => moveInMaze(maze, position, direction) !== position);
+    return `Row ${Math.floor(position / maze.size) + 1}, column ${position % maze.size + 1}. Open directions: ${exits.join(', ')}. Exit: row ${maze.size}, column ${maze.size}.`;
+  }
   function node(name, attrs) {
     const element = document.createElementNS(ns, name);
     Object.entries(attrs).forEach(([key, value]) =>
@@ -264,6 +286,8 @@ if (mazeRoot) {
     );
     position = 0;
     moves = 0;
+    status.textContent = locationText();
+    mazeRoot.querySelector('[data-maze-solution-text]').hidden = true;
     mazeRoot
       .querySelector("[data-maze-solution]")
       .setAttribute("aria-pressed", "false");
@@ -271,7 +295,7 @@ if (mazeRoot) {
   function move(direction) {
     const next = moveInMaze(maze, position, direction);
     if (next === position) {
-      status.textContent = "A wall blocks that direction. Try another route.";
+      status.textContent = `A wall blocks ${directions[direction]}. ${locationText()}`;
       return;
     }
     position = next;
@@ -283,7 +307,7 @@ if (mazeRoot) {
     status.textContent =
       position === maze.cells.length - 1
         ? `Exit reached in ${moves} moves. Try a new maze, or continue in Amaze.`
-        : `${moves} moves. Find the E in the lower-right corner.`;
+        : `${moves} move${moves === 1 ? "" : "s"}. ${locationText()}`;
   }
   mazeRoot
     .querySelectorAll("[data-maze-direction]")
@@ -304,7 +328,7 @@ if (mazeRoot) {
   mazeRoot.querySelector("[data-maze-new]").addEventListener("click", () => {
     maze = createMaze(9);
     render();
-    status.textContent = "New maze ready. Move the dot to E.";
+    status.textContent = `New maze ready. ${locationText()}`;
   });
   mazeRoot
     .querySelector("[data-maze-solution]")
@@ -317,7 +341,13 @@ if (mazeRoot) {
       status.textContent = shown
         ? "Solution shown. Hide it for a fresh try or an unsolved printout."
         : "Solution hidden. Find the exit yourself.";
+      const text = mazeRoot.querySelector('[data-maze-solution-text]');
+      const route = mazeSolution(maze);
+      const offsets = [-maze.size, 1, maze.size, -1];
+      text.textContent = 'Solution from start: ' + route.slice(1).map((cell, index) => directions[offsets.indexOf(cell - route[index])]).join(', ') + '.';
+      text.hidden = !shown;
     });
+  status.textContent = locationText();
 }
 // Print only the chosen activity, with the guide URL for a return visit.
 document.querySelectorAll("[data-print-lesson]").forEach((button) =>

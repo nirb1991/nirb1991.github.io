@@ -41,7 +41,8 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/assets/sudoku-icon.jpg" />
-    <link rel="stylesheet" href="/assets/site.css?v=4" />
+    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=2" />
+    <link rel="stylesheet" href="/assets/site.css?v=6" />
     <link rel="stylesheet" href="/assets/portfolio-guides.css?v=1" />
     <script type="application/ld+json">
       {
@@ -61,13 +62,18 @@
         "mainEntityOfPage": "https://nirb1991.github.io/guides/sudoku-without-ads-iphone/"
       }
     </script>
-  </head>
+  <link rel="stylesheet" href="/assets/accessibility.css?v=2" />
+<link rel="preload" href="/assets/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2" as="font" type="font/woff2" crossorigin>
+</head>
   <body data-app="sudoku" data-page="portfolio-guide">
     <div class="reading-progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="brand" href="/">Nir Barzilay<span> Independent apps</span></a>
       <nav aria-label="Navigation">
+        <a href="/accessibility/">Accessibility</a>
         <a href="/">Explore the apps</a
         ><span class="locale-note" lang="en">EN</span>
       </nav>
@@ -381,16 +387,17 @@
       </article>
     </main>
     <footer>
+      <a href="/accessibility/">Accessibility</a>
       <p>Independent apps and practical guides by Nir Barzilay.</p>
       <a href="https://apps.apple.com/us/developer/nir-barzilay/id1809199204"
         >Apps on the App Store</a
       >
     </footer>
-    <script src="/assets/site.js?v=4" defer></script>
+    <script src="/assets/site.js?v=6" defer></script>
     <div class="ace-dock" data-ace-dock inert aria-hidden="true">
-      <aside class="ace-guide" data-ace-panel hidden aria-label="Ace’s guide">
+      <aside class="ace-guide" id="ace-guide" data-ace-panel hidden aria-labelledby="ace-title">
         <div class="ace-guide-heading">
-          <strong>A little help from Ace</strong
+          <h2 id="ace-title" tabindex="-1">A little help from Ace</h2
           ><button type="button" data-ace-close aria-label="Close Ace guide">
             ×
           </button>
@@ -403,20 +410,21 @@
           ><button type="button" data-ace-back hidden>Back</button
           ><button type="button" data-ace-next hidden>Next →</button>
         </div>
+        <button type="button" class="ace-motion" data-motion-toggle aria-pressed="false">Pause motion</button>
         <span class="ace-step" data-ace-step></span>
       </aside>
       <button
         type="button"
         class="ace-dock-button"
         data-ace-open
-        aria-label="Ask Ace for a quick tour"
-        aria-expanded="false"
+        aria-label="Meet Ace: quick tour"
+        aria-controls="ace-guide" aria-expanded="false"
       >
         <span class="ace-sprite" data-ace-sprite aria-hidden="true"></span
         ><span class="ace-dock-label">Meet Ace</span>
       </button>
     </div>
-    <script src="/assets/ace.js?v=2" defer></script>
-    <script src="/assets/portfolio-lessons.mjs?v=1" type="module"></script>
+    <script src="/assets/ace.js?v=4" defer></script>
+    <script src="/assets/portfolio-lessons.mjs?v=2" type="module"></script>
   </body>
 </html>

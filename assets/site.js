@@ -19,27 +19,7 @@ document.addEventListener("keydown", (event) => {
   });
 });
 
-if ("IntersectionObserver" in window && !reducedMotion) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.08 },
-  );
-  document
-    .querySelectorAll(
-      ".app-showcase, .catalog-card, .article section, .download",
-    )
-    .forEach((element) => {
-      element.classList.add("reveal");
-      observer.observe(element);
-    });
-  document.documentElement.classList.add("js");
-}
+// Keep document content visible before and after JavaScript, including keyboard navigation.
 
 const progress = document.querySelector(".reading-progress");
 let scrollScheduled = false;
